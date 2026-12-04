@@ -1,0 +1,707 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Perhitungan SAW | BANSOS SMART</title>
+
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/alternatif.css">
+    <link rel="stylesheet" href="../assets/css/perhitungan.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i data-lucide="landmark"></i>
+            </div>
+
+            <div class="brand-text">
+                <h2>BANSOS<span>SMART</span></h2>
+                <p>Decision Support System</p>
+            </div>
+
+            <button class="sidebar-close" id="closeSidebar" type="button">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+        <div class="sidebar-label">MENU UTAMA</div>
+
+        <nav class="navigation">
+
+            <a href="../dashboard.html" class="nav-link">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="alternatif.html" class="nav-link">
+                <i data-lucide="users"></i>
+                <span>Data Alternatif</span>
+            </a>
+
+            <a href="kriteria.html" class="nav-link">
+                <i data-lucide="list-checks"></i>
+                <span>Data Kriteria</span>
+            </a>
+
+            <a href="penilaian.html" class="nav-link">
+                <i data-lucide="clipboard-list"></i>
+                <span>Data Penilaian</span>
+            </a>
+
+            <div class="sidebar-label">PROSES SPK</div>
+
+            <a href="perhitungan.html" class="nav-link active">
+                <i data-lucide="calculator"></i>
+                <span>Perhitungan SAW</span>
+            </a>
+
+            <a href="hasil.html" class="nav-link">
+                <i data-lucide="trophy"></i>
+                <span>Hasil Perankingan</span>
+            </a>
+
+            <div class="sidebar-label">MANAJEMEN</div>
+
+            <a href="laporan.html" class="nav-link">
+                <i data-lucide="file-chart-column"></i>
+                <span>Laporan</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <i data-lucide="history"></i>
+                <span>Riwayat Aktivitas</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <i data-lucide="settings"></i>
+                <span>Pengaturan</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="help-card">
+                <div class="help-icon">
+                    <i data-lucide="headset"></i>
+                </div>
+
+                <h4>Butuh Bantuan?</h4>
+                <p>Pelajari proses perhitungan SAW.</p>
+
+                <button type="button" id="helpButton">
+                    Pusat Bantuan
+                    <i data-lucide="arrow-up-right"></i>
+                </button>
+            </div>
+
+            <div class="sidebar-footer">
+                <span class="online-dot"></span>
+                Sistem Administrasi
+                <span class="version">v1.0</span>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="header-left">
+
+                <button class="icon-button mobile-menu"
+                    id="menuToggle" type="button">
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <div>
+                    <div class="breadcrumb">
+                        Aplikasi
+                        <i data-lucide="chevron-right"></i>
+                        Perhitungan SAW
+                    </div>
+
+                    <h1>Perhitungan SAW</h1>
+
+                    <p class="header-subtitle">
+                        Analisis dan normalisasi nilai calon penerima bantuan sosial.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="header-right">
+
+                <div class="header-date">
+                    <i data-lucide="calendar-days"></i>
+                    <span id="currentDate"></span>
+                </div>
+
+                <button class="icon-button" id="notificationButton" type="button">
+                    <i data-lucide="bell"></i>
+                </button>
+
+                <div class="profile">
+                    <div class="avatar">A</div>
+
+                    <div class="profile-info">
+                        <strong>Administrator</strong>
+                        <span>Super Admin</span>
+                    </div>
+
+                    <i data-lucide="chevron-down" class="profile-arrow"></i>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="page-content">
+
+            <!-- INTRO -->
+            <section class="calculation-intro">
+
+                <div>
+                    <span class="calculation-label">
+                        <i data-lucide="calculator"></i>
+                        ANALISIS SISTEM PENDUKUNG KEPUTUSAN
+                    </span>
+
+                    <h2>Proses Perhitungan Metode SAW</h2>
+
+                    <p>
+                        Sistem melakukan perhitungan berdasarkan matriks
+                        keputusan, normalisasi, bobot kriteria, dan nilai preferensi.
+                    </p>
+                </div>
+
+                <button class="primary-button" id="calculateButton" type="button">
+                    <i data-lucide="play"></i>
+                    Jalankan Perhitungan
+                </button>
+
+            </section>
+
+
+            <!-- STATUS -->
+            <section class="calculation-stats">
+
+                <article class="calculation-stat">
+                    <div class="calculation-stat-icon">
+                        <i data-lucide="users"></i>
+                    </div>
+
+                    <div>
+                        <span>Total Alternatif</span>
+                        <h3 id="totalAlternative">0</h3>
+                        <small>Data terdaftar</small>
+                    </div>
+                </article>
+
+                <article class="calculation-stat">
+                    <div class="calculation-stat-icon">
+                        <i data-lucide="list-checks"></i>
+                    </div>
+
+                    <div>
+                        <span>Total Kriteria</span>
+                        <h3 id="totalCriteria">0</h3>
+                        <small>Parameter penilaian</small>
+                    </div>
+                </article>
+
+                <article class="calculation-stat">
+                    <div class="calculation-stat-icon">
+                        <i data-lucide="check-circle"></i>
+                    </div>
+
+                    <div>
+                        <span>Data Siap Hitung</span>
+                        <h3 id="readyAlternative">0</h3>
+                        <small>Penilaian lengkap</small>
+                    </div>
+                </article>
+
+                <article class="calculation-stat">
+                    <div class="calculation-stat-icon">
+                        <i data-lucide="percent"></i>
+                    </div>
+
+                    <div>
+                        <span>Total Bobot</span>
+                        <h3 id="weightTotal">0%</h3>
+                        <small>Bobot seluruh kriteria</small>
+                    </div>
+                </article>
+
+            </section>
+
+
+            <!-- VALIDATION -->
+            <section class="calculation-validation" id="validationPanel">
+
+                <div class="validation-icon">
+                    <i data-lucide="info"></i>
+                </div>
+
+                <div>
+                    <h3 id="validationTitle">
+                        Menunggu pemeriksaan data
+                    </h3>
+
+                    <p id="validationMessage">
+                        Sistem akan memeriksa kelengkapan data dan bobot kriteria.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- METHOD SAW -->
+            <section class="method-panel">
+
+                <div class="method-heading">
+                    <div>
+                        <h3>Konfigurasi Metode SAW</h3>
+                        <p>
+                            Rumus normalisasi berdasarkan jenis atribut kriteria.
+                        </p>
+                    </div>
+
+                    <span class="method-badge">SAW</span>
+                </div>
+
+
+                <div class="method-formulas">
+
+                    <!-- BENEFIT -->
+                    <article class="formula-card benefit-card">
+
+                        <span class="formula-type">BENEFIT</span>
+
+                        <h4>Kriteria Keuntungan</h4>
+
+                        <!-- RUMUS BENEFIT -->
+                        <div class="formula">
+                            <div class="fraction">
+
+                                <span class="fraction-top">
+                                    r<sub>ij</sub> = x<sub>ij</sub>
+                                </span>
+
+                                <span class="fraction-bottom">
+                                    max<sub>i</sub>(x<sub>ij</sub>)
+                                </span>
+
+                            </div>
+                        </div>
+
+                        <p class="formula-description">
+                            Nilai semakin tinggi semakin baik.
+                        </p>
+
+
+                        <!-- KETERANGAN BENEFIT -->
+                        <div class="formula-explanation">
+
+                            <h5>
+                                <i data-lucide="book-open"></i>
+                                Keterangan Rumus
+                            </h5>
+
+                            <ul>
+
+                                <li>
+                                    <strong>r<sub>ij</sub></strong>
+                                    <span>
+                                        Nilai normalisasi alternatif ke-i
+                                        pada kriteria ke-j.
+                                    </span>
+                                </li>
+
+                                <li>
+                                    <strong>x<sub>ij</sub></strong>
+                                    <span>
+                                        Nilai awal alternatif ke-i
+                                        pada kriteria ke-j.
+                                    </span>
+                                </li>
+
+                                <li>
+                                    <strong>max<sub>i</sub>(x<sub>ij</sub>)</strong>
+                                    <span>
+                                        Nilai terbesar dari seluruh alternatif
+                                        pada kriteria ke-j.
+                                    </span>
+                                </li>
+
+                            </ul>
+
+                            <p class="formula-conclusion">
+                                Artinya, nilai setiap alternatif dibagi
+                                dengan nilai tertinggi pada kriteria yang sama.
+                            </p>
+
+                        </div>
+
+
+                        <!-- CONTOH BENEFIT -->
+                        <div class="example-box">
+
+                            <h5>
+                                <i data-lucide="calculator"></i>
+                                Contoh Perhitungan
+                            </h5>
+
+                            <div class="example-data">
+                                <span>Nilai alternatif (x<sub>ij</sub>)</span>
+                                <strong>80</strong>
+                            </div>
+
+                            <div class="example-data">
+                                <span>Nilai maksimum</span>
+                                <strong>100</strong>
+                            </div>
+
+                            <div class="example-calculation">
+
+                                <span>Hasil normalisasi</span>
+
+                                <div class="example-operation">
+
+                                    <div class="example-fraction">
+                                        <span>80</span>
+                                        <span>100</span>
+                                    </div>
+
+                                    <strong>= 0,80</strong>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- COST -->
+                    <article class="formula-card cost-card">
+
+                        <span class="formula-type cost">COST</span>
+
+                        <h4>Kriteria Biaya</h4>
+
+                        <!-- RUMUS COST -->
+                        <div class="formula">
+                            <div class="fraction">
+
+                                <span class="fraction-top">
+                                    r<sub>ij</sub> = min<sub>i</sub>(x<sub>ij</sub>)
+                                </span>
+
+                                <span class="fraction-bottom">
+                                    x<sub>ij</sub>
+                                </span>
+
+                            </div>
+                        </div>
+
+                        <p class="formula-description">
+                            Nilai semakin rendah semakin baik.
+                        </p>
+
+
+                        <!-- KETERANGAN COST -->
+                        <div class="formula-explanation">
+
+                            <h5>
+                                <i data-lucide="book-open"></i>
+                                Keterangan Rumus
+                            </h5>
+
+                            <ul>
+
+                                <li>
+                                    <strong>r<sub>ij</sub></strong>
+                                    <span>
+                                        Nilai normalisasi alternatif ke-i
+                                        pada kriteria ke-j.
+                                    </span>
+                                </li>
+
+                                <li>
+                                    <strong>x<sub>ij</sub></strong>
+                                    <span>
+                                        Nilai awal alternatif ke-i
+                                        pada kriteria ke-j.
+                                    </span>
+                                </li>
+
+                                <li>
+                                    <strong>min<sub>i</sub>(x<sub>ij</sub>)</strong>
+                                    <span>
+                                        Nilai terkecil dari seluruh alternatif
+                                        pada kriteria ke-j.
+                                    </span>
+                                </li>
+
+                            </ul>
+
+                            <p class="formula-conclusion">
+                                Artinya, nilai terendah pada kriteria dibagi
+                                dengan nilai masing-masing alternatif.
+                            </p>
+
+                        </div>
+
+
+                        <!-- CONTOH COST -->
+                        <div class="example-box">
+
+                            <h5>
+                                <i data-lucide="calculator"></i>
+                                Contoh Perhitungan
+                            </h5>
+
+                            <div class="example-data">
+                                <span>Nilai minimum</span>
+                                <strong>20</strong>
+                            </div>
+
+                            <div class="example-data">
+                                <span>Nilai alternatif (x<sub>ij</sub>)</span>
+                                <strong>25</strong>
+                            </div>
+
+                            <div class="example-calculation">
+
+                                <span>Hasil normalisasi</span>
+
+                                <div class="example-operation">
+
+                                    <div class="example-fraction">
+                                        <span>20</span>
+                                        <span>25</span>
+                                    </div>
+
+                                    <strong>= 0,80</strong>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- MATRIX X -->
+            <section class="panel matrix-panel">
+
+                <div class="matrix-header">
+                    <div>
+                        <span class="matrix-step">TAHAP 01</span>
+
+                        <h3>Matriks Keputusan (X)</h3>
+
+                        <p>
+                            Data nilai asli setiap alternatif berdasarkan kriteria.
+                        </p>
+                    </div>
+
+                    <span class="matrix-tag">Input Data</span>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="matrix-table">
+
+                        <thead id="matrixXHead"></thead>
+
+                        <tbody id="matrixXBody">
+                            <tr>
+                                <td class="empty-state">
+                                    Menunggu perhitungan...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </section>
+
+
+            <!-- MATRIX R -->
+            <section class="panel matrix-panel">
+
+                <div class="matrix-header">
+                    <div>
+                        <span class="matrix-step">TAHAP 02</span>
+
+                        <h3>Matriks Normalisasi (R)</h3>
+
+                        <p>
+                            Hasil normalisasi nilai menggunakan rumus Benefit dan Cost.
+                        </p>
+                    </div>
+
+                    <span class="matrix-tag">Normalisasi</span>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="matrix-table">
+
+                        <thead id="matrixRHead"></thead>
+
+                        <tbody id="matrixRBody">
+                            <tr>
+                                <td class="empty-state">
+                                    Menunggu perhitungan...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </section>
+
+
+            <!-- WEIGHT CALCULATION -->
+            <section class="panel matrix-panel">
+
+                <div class="matrix-header">
+                    <div>
+                        <span class="matrix-step">TAHAP 03</span>
+
+                        <h3>Perhitungan Nilai Preferensi</h3>
+
+                        <p>
+                            Perkalian nilai normalisasi dengan bobot setiap kriteria.
+                        </p>
+                    </div>
+
+                    <span class="matrix-tag">Pembobotan</span>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="matrix-table">
+
+                        <thead id="preferenceHead"></thead>
+
+                        <tbody id="preferenceBody">
+                            <tr>
+                                <td class="empty-state">
+                                    Menunggu perhitungan...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </section>
+
+
+            <!-- RESULT -->
+            <section class="ranking-preview-panel">
+
+                <div class="ranking-preview-header">
+                    <div>
+                        <span class="matrix-step">TAHAP 04</span>
+
+                        <h3>Hasil Perhitungan dan Ranking</h3>
+
+                        <p>
+                            Urutan alternatif berdasarkan nilai preferensi tertinggi.
+                        </p>
+                    </div>
+
+                    <i data-lucide="trophy"></i>
+                </div>
+
+                <div id="rankingPreview">
+                    <div class="ranking-empty">
+                        Jalankan perhitungan SAW untuk melihat hasil perangkingan.
+                    </div>
+                </div>
+
+                <div class="ranking-footer">
+
+                    <span id="calculationTimestamp">
+                        Belum ada perhitungan.
+                    </span>
+
+                    <a href="hasil.html" class="outline-button">
+                        Lihat Hasil Lengkap
+                        <i data-lucide="arrow-up-right"></i>
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="main-footer">
+                <span>© 2026 BANSOS SMART. All rights reserved.</span>
+                <span>Decision Support System v1.0</span>
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- SIDEBAR OVERLAY -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+
+    <i data-lucide="check-circle"></i>
+
+    <span id="toastMessage"></span>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script src="../assets/js/audit.js"></script>
+<script src="../assets/js/perhitungan.js"></script>
+
+<script>
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+</script>
+
+</body>
+</html>

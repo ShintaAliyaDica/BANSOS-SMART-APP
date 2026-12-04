@@ -1,0 +1,483 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Data Penilaian | BANSOS SMART</title>
+
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/alternatif.css">
+    <link rel="stylesheet" href="../assets/css/penilaian.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i data-lucide="landmark"></i>
+            </div>
+
+            <div class="brand-text">
+                <h2>BANSOS<span>SMART</span></h2>
+                <p>Decision Support System</p>
+            </div>
+
+            <button class="sidebar-close" id="closeSidebar">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+        <div class="sidebar-label">MENU UTAMA</div>
+
+        <nav class="navigation">
+
+            <a href="../dashboard.html" class="nav-link">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="alternatif.html" class="nav-link">
+                <i data-lucide="users"></i>
+                <span>Data Alternatif</span>
+            </a>
+
+            <a href="kriteria.html" class="nav-link">
+                <i data-lucide="list-checks"></i>
+                <span>Data Kriteria</span>
+            </a>
+
+            <a href="penilaian.html" class="nav-link active">
+                <i data-lucide="clipboard-list"></i>
+                <span>Data Penilaian</span>
+            </a>
+
+            <div class="sidebar-label">PROSES SPK</div>
+
+            <a href="perhitungan.html" class="nav-link">
+                <i data-lucide="calculator"></i>
+                <span>Perhitungan SAW</span>
+            </a>
+
+            <a href="hasil.html" class="nav-link">
+                <i data-lucide="trophy"></i>
+                <span>Hasil Perankingan</span>
+            </a>
+
+            <div class="sidebar-label">MANAJEMEN</div>
+
+            <a href="laporan.html" class="nav-link">
+                <i data-lucide="file-chart-column"></i>
+                <span>Laporan</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <i data-lucide="history"></i>
+                <span>Riwayat Aktivitas</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <i data-lucide="settings"></i>
+                <span>Pengaturan</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <div class="help-icon">
+                    <i data-lucide="headset"></i>
+                </div>
+                <h4>Butuh Bantuan?</h4>
+                <p>Kelola penilaian calon penerima.</p>
+                <button type="button" id="helpButton">
+                    Pusat Bantuan
+                    <i data-lucide="arrow-up-right"></i>
+                </button>
+            </div>
+
+            <div class="sidebar-footer">
+                <span class="online-dot"></span>
+                Sistem Administrasi
+                <span class="version">v1.0</span>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="header-left">
+
+                <button class="icon-button mobile-menu" id="menuToggle">
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <div>
+                    <div class="breadcrumb">
+                        Aplikasi
+                        <i data-lucide="chevron-right"></i>
+                        Data Penilaian
+                    </div>
+
+                    <h1>Data Penilaian</h1>
+
+                    <p class="header-subtitle">
+                        Pengelolaan nilai calon penerima berdasarkan kriteria.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="header-right">
+
+                <div class="header-date">
+                    <i data-lucide="calendar-days"></i>
+                    <span id="currentDate"></span>
+                </div>
+
+                <button class="icon-button" id="notificationButton">
+                    <i data-lucide="bell"></i>
+                </button>
+
+                <div class="profile">
+                    <div class="avatar">A</div>
+                    <div class="profile-info">
+                        <strong>Administrator</strong>
+                        <span>Super Admin</span>
+                    </div>
+                    <i data-lucide="chevron-down" class="profile-arrow"></i>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="page-content">
+
+            <!-- INTRO -->
+            <section class="assessment-intro">
+
+                <div>
+                    <span class="intro-label">
+                        <i data-lucide="clipboard-check"></i>
+                        PENGELOLAAN PENILAIAN
+                    </span>
+
+                    <h2>Matriks Data Penilaian</h2>
+
+                    <p>
+                        Masukkan dan periksa nilai setiap calon penerima
+                        berdasarkan parameter kriteria yang telah ditetapkan.
+                    </p>
+                </div>
+
+                <button class="primary-button" id="addAssessmentButton">
+                    <i data-lucide="plus"></i>
+                    Input Penilaian
+                </button>
+
+            </section>
+
+
+            <!-- STATISTICS -->
+            <section class="assessment-stats">
+
+                <article class="assessment-stat">
+                    <div class="assessment-stat-icon">
+                        <i data-lucide="users"></i>
+                    </div>
+                    <div>
+                        <span>Total Alternatif</span>
+                        <h3 id="totalAlternatives">0</h3>
+                        <small>Calon penerima terdaftar</small>
+                    </div>
+                </article>
+
+                <article class="assessment-stat">
+                    <div class="assessment-stat-icon">
+                        <i data-lucide="check-circle"></i>
+                    </div>
+                    <div>
+                        <span>Sudah Dinilai</span>
+                        <h3 id="assessedCount">0</h3>
+                        <small>Penilaian lengkap</small>
+                    </div>
+                </article>
+
+                <article class="assessment-stat">
+                    <div class="assessment-stat-icon">
+                        <i data-lucide="clock"></i>
+                    </div>
+                    <div>
+                        <span>Belum Dinilai</span>
+                        <h3 id="unassessedCount">0</h3>
+                        <small>Menunggu penilaian</small>
+                    </div>
+                </article>
+
+                <article class="assessment-stat">
+                    <div class="assessment-stat-icon">
+                        <i data-lucide="percent"></i>
+                    </div>
+                    <div>
+                        <span>Kelengkapan</span>
+                        <h3 id="completionRate">0%</h3>
+                        <small>Persentase penilaian lengkap</small>
+                    </div>
+                </article>
+
+            </section>
+
+
+            <!-- PROGRESS -->
+            <section class="assessment-progress-panel panel">
+
+                <div class="assessment-progress-header">
+                    <div>
+                        <h3>Progres Penilaian</h3>
+                        <p>Persentase alternatif yang telah memiliki penilaian lengkap.</p>
+                    </div>
+
+                    <strong id="progressLabel">0%</strong>
+                </div>
+
+                <div class="assessment-progress-track">
+                    <div
+                        class="assessment-progress-fill"
+                        id="progressFill">
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- TABLE -->
+            <section class="panel assessment-panel">
+
+                <div class="assessment-panel-header">
+
+                    <div>
+                        <h3>Daftar Penilaian Alternatif</h3>
+                        <p>Periksa kelengkapan nilai setiap calon penerima.</p>
+                    </div>
+
+                    <button class="outline-button" id="refreshAssessment">
+                        <i data-lucide="refresh-cw"></i>
+                        Perbarui
+                    </button>
+
+                </div>
+
+
+                <div class="assessment-filters">
+
+                    <div class="assessment-search">
+                        <i data-lucide="search"></i>
+
+                        <input
+                            type="search"
+                            id="assessmentSearch"
+                            placeholder="Cari nama atau ID alternatif..."
+                        >
+                    </div>
+
+                    <select id="assessmentFilter">
+                        <option value="">Semua Penilaian</option>
+                        <option value="complete">Sudah Dinilai</option>
+                        <option value="incomplete">Belum Lengkap</option>
+                    </select>
+
+                </div>
+
+
+                <div class="table-responsive">
+
+                    <table class="assessment-table">
+
+                        <thead id="assessmentTableHead">
+                            <tr>
+                                <th>ID</th>
+                                <th>NAMA ALTERNATIF</th>
+                                <th>JUMLAH NILAI</th>
+                                <th>KELENGKAPAN</th>
+                                <th>STATUS</th>
+                                <th>AKSI</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="assessmentTableBody">
+                            <tr>
+                                <td colspan="6" class="empty-state">
+                                    Memuat data...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="assessment-table-footer">
+                    <span id="assessmentTableInfo">Menampilkan 0 data</span>
+                    <div id="assessmentPagination"></div>
+                </div>
+
+            </section>
+
+
+            <!-- INFORMATION -->
+            <section class="assessment-info">
+
+                <div class="assessment-info-icon">
+                    <i data-lucide="info"></i>
+                </div>
+
+                <div>
+                    <h3>Informasi Pengisian Nilai</h3>
+
+                    <p>
+                        Nilai penghasilan dan jumlah tanggungan diambil
+                        dari data alternatif. Nilai kondisi rumah dan
+                        kondisi sosial menggunakan data yang sudah tercatat.
+                        Skor pekerjaan diinput berdasarkan pedoman penilaian
+                        yang telah disepakati.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <footer class="main-footer">
+                <span>© 2026 BANSOS SMART. All rights reserved.</span>
+                <span>Decision Support System v1.0</span>
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+<!-- FORM MODAL -->
+<div class="modal-overlay" id="assessmentModal">
+
+    <div class="modal-card assessment-modal-card">
+
+        <div class="modal-header">
+
+            <div>
+                <h3>Input Data Penilaian</h3>
+                <p>Periksa nilai dan lengkapi skor setiap kriteria.</p>
+            </div>
+
+            <button class="modal-close" id="closeAssessmentModal">
+                <i data-lucide="x"></i>
+            </button>
+
+        </div>
+
+
+        <form id="assessmentForm">
+
+            <div class="form-group full">
+                <label for="alternativeSelect">Calon Penerima *</label>
+
+                <select id="alternativeSelect" required>
+                    <option value="">Pilih calon penerima</option>
+                </select>
+            </div>
+
+            <div id="assessmentFields" class="assessment-fields">
+
+                <div class="assessment-empty">
+                    Pilih calon penerima untuk menampilkan data penilaian.
+                </div>
+
+            </div>
+
+            <div class="assessment-form-note">
+                <i data-lucide="info"></i>
+                <span>
+                    Data yang sudah tersedia dari alternatif akan
+                    ditampilkan otomatis. Periksa kembali sebelum menyimpan.
+                </span>
+            </div>
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="outline-button"
+                    id="cancelAssessment">
+                    Batal
+                </button>
+
+                <button type="submit" class="primary-button">
+                    <i data-lucide="save"></i>
+                    Simpan Penilaian
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- DETAIL MODAL -->
+<div class="modal-overlay" id="assessmentDetailModal">
+
+    <div class="modal-card">
+
+        <div class="modal-header">
+
+            <div>
+                <h3>Detail Penilaian</h3>
+                <p>Informasi nilai calon penerima.</p>
+            </div>
+
+            <button class="modal-close" id="closeAssessmentDetail">
+                <i data-lucide="x"></i>
+            </button>
+
+        </div>
+
+        <div id="assessmentDetailContent"></div>
+
+    </div>
+
+</div>
+
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+    <i data-lucide="check-circle"></i>
+    <span id="toastMessage"></span>
+</div>
+
+
+<script src="../assets/js/audit.js"></script>
+<script src="../assets/js/penilaian.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,792 @@
+
+/* ==========================================
+   BANSOS SMART - PERHITUNGAN SAW
+   NAVY BLUE PROFESSIONAL THEME
+========================================== */
+
+.calculation-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 23px;
+    animation: calculationFade .5s ease both;
+}
+
+.calculation-intro h2 {
+    color: #102B4E;
+    font-size: 27px;
+    margin-top: 12px;
+}
+
+.calculation-intro p {
+    color: #42678D;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-top: 7px;
+    max-width: 690px;
+}
+
+.calculation-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #2366A3;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.calculation-label svg {
+    width: 17px;
+}
+
+
+/* STATISTICS */
+
+.calculation-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.calculation-stat {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 18px 15px;
+    background: linear-gradient(145deg, #DCEAF7, #BFD7EB);
+    border: 1px solid #AFC9E0;
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(16,43,78,.07);
+    transition: .25s;
+}
+
+.calculation-stat:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(16,43,78,.13);
+}
+
+.calculation-stat-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: #AFCDE8;
+    color: #174A7E;
+}
+
+.calculation-stat-icon svg {
+    width: 21px;
+}
+
+.calculation-stat span {
+    display: block;
+    color: #42678D;
+    font-size: 13px;
+}
+
+.calculation-stat h3 {
+    color: #102B4E;
+    font-size: 25px;
+    margin: 3px 0;
+}
+
+.calculation-stat small {
+    color: #58799B;
+    font-size: 11px;
+}
+
+
+/* VALIDATION */
+
+.calculation-validation {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 17px;
+    margin-bottom: 20px;
+    border: 1px solid #AFC9E0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #BFD7EB, #D4E4F2);
+}
+
+.calculation-validation.valid {
+    background: #D2E9DF;
+    border-color: #A4CFB8;
+}
+
+.calculation-validation.invalid {
+    background: #F2DEDC;
+    border-color: #DFB7B2;
+}
+
+.validation-icon {
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: #174A7E;
+    color: white;
+}
+
+.calculation-validation.valid .validation-icon {
+    background: #25815D;
+}
+
+.calculation-validation.invalid .validation-icon {
+    background: #AC5148;
+}
+
+.calculation-validation h3 {
+    color: #102B4E;
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.calculation-validation p {
+    color: #365D83;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* METHOD PANEL */
+
+.method-panel {
+    padding: 21px;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #102B4E, #174A7E, #2366A3);
+    border: 1px solid #3979B9;
+    border-radius: 14px;
+    box-shadow: 0 9px 24px rgba(16,43,78,.15);
+}
+
+.method-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 19px;
+}
+
+.method-heading h3 {
+    color: white;
+    font-size: 19px;
+}
+
+.method-heading p {
+    color: #C5DDF2;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.method-badge {
+    padding: 8px 15px;
+    background: #28B6A0;
+    border-radius: 7px;
+    color: white;
+    font-weight: bold;
+}
+
+.method-formulas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.formula-card {
+    padding: 17px;
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 10px;
+    background: rgba(255,255,255,.09);
+}
+
+.formula-type {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 5px;
+    background: rgba(53,197,174,.2);
+    color: #7BE4CF;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.formula-type.cost {
+    background: rgba(245,185,76,.17);
+    color: #FFD38A;
+}
+
+.formula-card h4 {
+    color: white;
+    font-size: 15px;
+    margin: 12px 0;
+}
+
+
+/* FORMULA PECAHAN */
+
+.formula {
+    min-height: 125px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    margin-top: 15px;
+    background: rgba(0,0,0,.17);
+    border-radius: 10px;
+    color: #FFFFFF;
+    text-align: center;
+}
+
+.fraction {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.fraction-top {
+    display: block;
+    padding: 0 15px 9px;
+    border-bottom: 2px solid #ffffff;
+}
+
+.fraction-bottom {
+    display: block;
+    padding: 9px 15px 0;
+}
+
+.fraction sub {
+    font-size: 65%;
+}
+
+/* KETERANGAN RUMUS */
+
+.formula-card p {
+    color: #C5DDF2;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+/* CONTOH PERHITUNGAN */
+
+.example-box {
+    margin-top: 20px;
+    padding: 17px;
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 10px;
+    background: rgba(255,255,255,.09);
+}
+
+.example-box h5 {
+    margin-bottom: 14px;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.example-data {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid rgba(255,255,255,.12);
+    color: #C5DDF2;
+    font-size: 12px;
+}
+
+.example-data strong {
+    color: #ffffff;
+    font-size: 13px;
+}
+
+.example-calculation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 16px;
+    padding: 13px;
+    border-radius: 8px;
+    background: rgba(0,0,0,.18);
+    color: #7BE4CF;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.example-fraction {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    color: #ffffff;
+    font-size: 13px;
+}
+
+.example-fraction span:first-child {
+    padding: 0 12px 4px;
+    border-bottom: 1px solid white;
+}
+
+.example-fraction span:last-child {
+    padding-top: 4px;
+}
+
+.example-calculation > strong {
+    color: #7BE4CF;
+    font-size: 16px;
+}
+
+/* RESPONSIVE RUMUS */
+
+@media (max-width: 768px) {
+    .fraction {
+        font-size: 18px;
+    }
+
+    .example-calculation {
+        flex-wrap: wrap;
+    }
+}
+
+
+
+/* MATRIX PANELS */
+
+.matrix-panel {
+    padding: 21px;
+    margin-bottom: 20px;
+    background: linear-gradient(145deg, #DCEAF7, #C7DCEF);
+    border: 1px solid #AFC9E0;
+    border-radius: 13px;
+    box-shadow: 0 5px 18px rgba(16,43,78,.06);
+}
+
+.matrix-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.matrix-step {
+    display: inline-block;
+    color: #3979B9;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.matrix-header h3,
+.ranking-preview-header h3 {
+    color: #102B4E;
+    font-size: 19px;
+}
+
+.matrix-header p,
+.ranking-preview-header p {
+    color: #42678D;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 5px;
+}
+
+.matrix-tag {
+    padding: 8px 12px;
+    background: #B1D0E9;
+    border-radius: 7px;
+    color: #174A7E;
+    font-size: 11px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+
+/* MATRIX TABLE */
+
+.matrix-table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+}
+
+.matrix-table thead {
+    background: #B5CFE7;
+}
+
+.matrix-table th {
+    padding: 14px 13px;
+    text-align: center;
+    color: #173F69;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.matrix-table th:first-child,
+.matrix-table td:first-child {
+    text-align: left;
+}
+
+.matrix-table td {
+    padding: 14px 13px;
+    text-align: center;
+    color: #294D72;
+    font-size: 13px;
+    border-bottom: 1px solid #B8CFE3;
+    white-space: nowrap;
+}
+
+.matrix-table tbody tr {
+    transition: .2s;
+}
+
+.matrix-table tbody tr:hover {
+    background: #BBD4EB;
+}
+
+.matrix-table td strong {
+    color: #102B4E;
+}
+
+.matrix-table .highlight-value {
+    color: #174A7E;
+    font-weight: bold;
+}
+
+.matrix-table .empty-state {
+    text-align: center !important;
+    padding: 28px;
+    color: #58799B;
+}
+
+
+/* RANKING */
+
+.ranking-preview-panel {
+    padding: 22px;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #102B4E, #174A7E, #2366A3);
+    border: 1px solid #3979B9;
+    border-radius: 15px;
+    box-shadow: 0 10px 28px rgba(16,43,78,.16);
+}
+
+.ranking-preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 19px;
+}
+
+.ranking-preview-header h3 {
+    color: white;
+}
+
+.ranking-preview-header p {
+    color: #C5DDF2;
+}
+
+.ranking-preview-header .matrix-step {
+    color: #77D8C6;
+}
+
+.ranking-preview-header > svg {
+    width: 35px;
+    height: 35px;
+    color: #FFD17B;
+}
+
+.ranking-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.ranking-item {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 9px;
+    background: rgba(255,255,255,.08);
+    animation: calculationFade .4s ease both;
+}
+
+.ranking-number {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: #B1D0E9;
+    color: #174A7E;
+    font-weight: bold;
+}
+
+.ranking-item:first-child .ranking-number {
+    background: #E9BD63;
+    color: #563A0B;
+}
+
+.ranking-person strong {
+    display: block;
+    color: white;
+    font-size: 14px;
+}
+
+.ranking-person small {
+    color: #C5DDF2;
+    font-size: 11px;
+    margin-top: 4px;
+    display: block;
+}
+
+.ranking-score {
+    text-align: right;
+    color: #7BE4CF;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.ranking-score small {
+    display: block;
+    color: #C5DDF2;
+    font-size: 10px;
+    font-weight: normal;
+    margin-top: 3px;
+}
+
+.ranking-empty {
+    padding: 30px;
+    border: 1px dashed rgba(255,255,255,.35);
+    border-radius: 10px;
+    text-align: center;
+    color: #D5E6F5;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.ranking-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 17px;
+    border-top: 1px solid rgba(255,255,255,.2);
+}
+
+.ranking-footer > span {
+    color: #C5DDF2;
+    font-size: 11px;
+}
+
+.ranking-footer .outline-button {
+    color: white;
+    border-color: rgba(255,255,255,.4);
+    background: rgba(255,255,255,.08);
+    text-decoration: none;
+}
+
+.ranking-footer .outline-button:hover {
+    background: rgba(255,255,255,.18);
+}
+
+
+/* ANIMATION */
+
+@keyframes calculationFade {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* RESPONSIVE */
+
+@media(max-width: 1100px) {
+    .calculation-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 768px) {
+
+    .calculation-intro {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .calculation-intro h2 {
+        font-size: 23px;
+    }
+
+    .calculation-intro .primary-button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .calculation-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .calculation-stat {
+        padding: 12px 10px;
+        gap: 8px;
+    }
+
+    .calculation-stat-icon {
+        width: 35px;
+        height: 35px;
+    }
+
+    .calculation-stat h3 {
+        font-size: 21px;
+    }
+
+    .calculation-stat span {
+        font-size: 12px;
+    }
+
+    .calculation-stat small {
+        font-size: 10px;
+    }
+
+    .method-panel,
+    .matrix-panel,
+    .ranking-preview-panel {
+        padding: 15px;
+    }
+
+    .method-formulas {
+        grid-template-columns: 1fr;
+    }
+
+    .matrix-header {
+        align-items: flex-start;
+    }
+
+    .matrix-header h3,
+    .ranking-preview-header h3 {
+        font-size: 17px;
+    }
+
+    .matrix-table {
+        min-width: 700px;
+    }
+
+    .ranking-item {
+        grid-template-columns: 36px minmax(0, 1fr) auto;
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .ranking-person strong {
+        font-size: 12px;
+    }
+
+    .ranking-score {
+        font-size: 15px;
+    }
+
+    .ranking-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
+
+@media(max-width: 380px) {
+
+    .calculation-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .matrix-tag {
+        font-size: 9px;
+    }
+
+}
+
+/* =====================================
+   KETERANGAN RUMUS SAW
+===================================== */
+
+.formula-explanation {
+    margin-top: 17px;
+    padding: 16px;
+    border-radius: 10px;
+    background: rgba(10, 35, 65, .23);
+    border: 1px solid rgba(255, 255, 255, .15);
+    animation: exampleEntrance .7s .35s ease both;
+}
+
+.formula-explanation h5 {
+    color: #7BE4CF;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.formula-explanation ul {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+}
+
+.formula-explanation li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: #ffffff;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.formula-explanation li strong {
+    min-width: 125px;
+    color: #9CEBDD;
+    font-size: 12px;
+}
+
+.formula-explanation li span {
+    color: #D7E8F8;
+}
+
+.formula-conclusion {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,.15);
+    color: #ffffff;
+    font-size: 11px;
+    line-height: 1.8;
+    font-style: italic;
+}
+
+@media (max-width: 480px) {
+    .formula-explanation li {
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .formula-explanation li strong {
+        min-width: unset;
+    }
+}

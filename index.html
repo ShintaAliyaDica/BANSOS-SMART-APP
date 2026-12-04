@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102b50">
+
+    <title>Login | BANSOS SMART</title>
+
+    <link rel="stylesheet" href="assets/css/login.css">
+</head>
+
+<body>
+
+    <main class="login-page">
+
+        <!-- Background Animation -->
+        <div class="background-animation">
+            <span class="orb orb-one"></span>
+            <span class="orb orb-two"></span>
+            <span class="orb orb-three"></span>
+            <div class="grid-pattern"></div>
+        </div>
+
+        <!-- Login Container -->
+        <section class="login-container">
+
+            <!-- Left Branding -->
+            <div class="login-branding">
+
+                <div class="brand-logo">
+                    <div class="logo-icon">
+                        <i class="logo-symbol">B</i>
+                    </div>
+
+                    <span>BANSOS <strong>SMART</strong></span>
+                </div>
+
+                <div class="branding-content">
+                    <span class="eyebrow">DECISION SUPPORT SYSTEM</span>
+
+                    <h1>
+                        Sistem Pendukung
+                        Keputusan Bantuan Sosial
+                    </h1>
+
+                    <p>
+                        Membantu proses penentuan prioritas calon
+                        penerima bantuan sosial secara objektif,
+                        terukur, dan sistematis menggunakan metode
+                        Simple Additive Weighting (SAW).
+                    </p>
+
+                    <div class="method-badge">
+                        <span class="method-dot"></span>
+                        METODE SIMPLE ADDITIVE WEIGHTING
+                    </div>
+                </div>
+
+                <div class="branding-footer">
+                    BANSOS SMART &copy; 2026
+                    <span>Sistem Informasi Pendukung Keputusan</span>
+                </div>
+
+            </div>
+
+            <!-- Right Login Form -->
+            <div class="login-form-section">
+
+                <div class="form-wrapper">
+
+                    <div class="form-heading">
+                        <span class="welcome-label">SELAMAT DATANG</span>
+
+                        <h2>Masuk ke Akun</h2>
+
+                        <p>
+                            Silakan masukkan akun petugas
+                            untuk melanjutkan.
+                        </p>
+                    </div>
+
+                    <form id="loginForm">
+
+                        <div class="form-group">
+                            <label for="email">Email Pengguna</label>
+
+                            <div class="input-wrapper">
+                                <span class="input-icon">
+                                    <i class="email-icon"></i>
+                                </span>
+
+                                <input
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    placeholder="Masukkan email"
+                                    autocomplete="username"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">Password</label>
+
+                            <div class="input-wrapper">
+                                <span class="input-icon">
+                                    <i class="lock-icon"></i>
+                                </span>
+
+                                <input
+                                    type="password"
+                                    id="password"
+                                    name="password"
+                                    placeholder="Masukkan password"
+                                    autocomplete="current-password"
+                                    required
+                                >
+
+                                <button
+                                    type="button"
+                                    class="toggle-password"
+                                    id="togglePassword"
+                                    aria-label="Tampilkan password"
+                                >
+                                    Lihat
+                                </button>
+                            </div>
+                        </div>
+
+                        <div
+                            class="login-error"
+                            id="loginError"
+                            role="alert"
+                            aria-live="polite"
+                        ></div>
+
+                        <button
+                            type="submit"
+                            class="login-button"
+                            id="loginButton"
+                        >
+                            <span class="button-text">Masuk ke Dashboard</span>
+                            <span class="button-arrow">→</span>
+                        </button>
+
+                    </form>
+
+                    <div class="form-divider">
+                        <span>AKSES PETUGAS</span>
+                    </div>
+
+                    <p class="security-note">
+                        Halaman ini diperuntukkan bagi petugas
+                        pengelola data bantuan sosial.
+                    </p>
+
+                </div>
+
+                <div class="form-footer">
+                    BANSOS SMART · SPK METODE SAW
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="assets/js/auth.js"></script>
+
+</body>
+</html>

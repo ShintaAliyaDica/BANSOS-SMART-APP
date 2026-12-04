@@ -1,0 +1,506 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pengelolaan kriteria metode SAW BANSOS SMART">
+
+    <title>Data Kriteria | BANSOS SMART</title>
+
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/alternatif.css">
+    <link rel="stylesheet" href="../assets/css/kriteria.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i data-lucide="landmark"></i>
+            </div>
+
+            <div class="brand-text">
+                <h2>BANSOS<span>SMART</span></h2>
+                <p>Decision Support System</p>
+            </div>
+
+            <button class="sidebar-close" id="closeSidebar">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+        <div class="sidebar-label">MENU UTAMA</div>
+
+        <nav class="navigation">
+
+            <a href="../dashboard.html" class="nav-link">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="alternatif.html" class="nav-link">
+                <i data-lucide="users"></i>
+                <span>Data Alternatif</span>
+            </a>
+
+            <a href="kriteria.html" class="nav-link active">
+                <i data-lucide="list-checks"></i>
+                <span>Data Kriteria</span>
+            </a>
+
+            <a href="penilaian.html" class="nav-link">
+                <i data-lucide="clipboard-list"></i>
+                <span>Data Penilaian</span>
+            </a>
+
+            <div class="sidebar-label">PROSES SPK</div>
+
+            <a href="perhitungan.html" class="nav-link">
+                <i data-lucide="calculator"></i>
+                <span>Perhitungan SAW</span>
+            </a>
+
+            <a href="hasil.html" class="nav-link">
+                <i data-lucide="trophy"></i>
+                <span>Hasil Perankingan</span>
+            </a>
+
+            <div class="sidebar-label">MANAJEMEN</div>
+
+            <a href="laporan.html" class="nav-link">
+                <i data-lucide="file-chart-column"></i>
+                <span>Laporan</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <i data-lucide="history"></i>
+                <span>Riwayat Aktivitas</span>
+            </a>
+
+            <a href="#" class="nav-link" id="settingsLink">
+    <i data-lucide="settings"></i>
+    <span>Pengaturan</span>
+</a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <div class="help-icon">
+                    <i data-lucide="headset"></i>
+                </div>
+                <h4>Butuh Bantuan?</h4>
+                <p>Kelola kriteria dan bobot penilaian.</p>
+                <button type="button" id="helpButton">
+                    Pusat Bantuan
+                    <i data-lucide="arrow-up-right"></i>
+                </button>
+            </div>
+
+            <div class="sidebar-footer">
+                <span class="online-dot"></span>
+                Sistem Administrasi
+                <span class="version">v1.0</span>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="header-left">
+
+                <button class="icon-button mobile-menu" id="menuToggle">
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <div>
+                    <div class="breadcrumb">
+                        Aplikasi
+                        <i data-lucide="chevron-right"></i>
+                        Data Kriteria
+                    </div>
+
+                    <h1>Data Kriteria</h1>
+
+                    <p class="header-subtitle">
+                        Pengaturan parameter dan bobot metode SAW.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="header-right">
+
+                <div class="header-date">
+                    <i data-lucide="calendar-days"></i>
+                    <span id="currentDate"></span>
+                </div>
+
+                <button class="icon-button" id="notificationButton">
+                    <i data-lucide="bell"></i>
+                </button>
+
+                <div class="profile">
+                    <div class="avatar">A</div>
+                    <div class="profile-info">
+                        <strong>Administrator</strong>
+                        <span>Super Admin</span>
+                    </div>
+                    <i data-lucide="chevron-down" class="profile-arrow"></i>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="page-content">
+
+            <!-- INTRO -->
+            <section class="criteria-intro">
+
+                <div>
+                    <span class="intro-label">
+                        <i data-lucide="sliders-horizontal"></i>
+                        PENGATURAN SISTEM
+                    </span>
+
+                    <h2>Manajemen Kriteria</h2>
+
+                    <p>
+                        Tentukan parameter penilaian, jenis atribut,
+                        dan bobot untuk proses seleksi penerima bantuan sosial.
+                    </p>
+                </div>
+
+                <button class="primary-button" id="addCriteriaButton">
+                    <i data-lucide="plus"></i>
+                    Tambah Kriteria
+                </button>
+
+            </section>
+
+
+            <!-- STATISTICS -->
+            <section class="criteria-stats">
+
+                <article class="criteria-stat">
+                    <div class="criteria-stat-icon">
+                        <i data-lucide="list-checks"></i>
+                    </div>
+                    <div>
+                        <span>Total Kriteria</span>
+                        <h3 id="totalCriteria">0</h3>
+                        <small>Parameter penilaian</small>
+                    </div>
+                </article>
+
+                <article class="criteria-stat">
+                    <div class="criteria-stat-icon">
+                        <i data-lucide="percent"></i>
+                    </div>
+                    <div>
+                        <span>Total Bobot</span>
+                        <h3 id="totalWeight">0%</h3>
+                        <small id="weightStatus">Belum dihitung</small>
+                    </div>
+                </article>
+
+                <article class="criteria-stat">
+                    <div class="criteria-stat-icon">
+                        <i data-lucide="trending-up"></i>
+                    </div>
+                    <div>
+                        <span>Atribut Benefit</span>
+                        <h3 id="benefitCount">0</h3>
+                        <small>Semakin tinggi semakin baik</small>
+                    </div>
+                </article>
+
+                <article class="criteria-stat">
+                    <div class="criteria-stat-icon">
+                        <i data-lucide="trending-down"></i>
+                    </div>
+                    <div>
+                        <span>Atribut Cost</span>
+                        <h3 id="costCount">0</h3>
+                        <small>Semakin rendah semakin baik</small>
+                    </div>
+                </article>
+
+            </section>
+
+
+            <!-- WEIGHT SUMMARY -->
+            <section class="weight-panel panel">
+
+                <div class="weight-header">
+                    <div>
+                        <h3>Distribusi Bobot Kriteria</h3>
+                        <p>Visualisasi persentase bobot setiap parameter.</p>
+                    </div>
+
+                    <span class="weight-total" id="weightBadge">
+                        0%
+                    </span>
+                </div>
+
+                <div class="weight-progress" id="weightProgress"></div>
+
+                <div class="weight-legend" id="weightLegend"></div>
+
+                <div class="weight-validation" id="weightValidation"></div>
+
+            </section>
+
+
+            <!-- TABLE -->
+            <section class="panel criteria-table-panel">
+
+                <div class="criteria-table-header">
+
+                    <div>
+                        <h3>Daftar Kriteria Penilaian</h3>
+                        <p>Kelola seluruh parameter yang digunakan dalam metode SAW.</p>
+                    </div>
+
+                    <button class="outline-button" id="resetCriteriaButton">
+                        <i data-lucide="rotate-ccw"></i>
+                        Kembalikan Default
+                    </button>
+
+                </div>
+
+
+                <div class="criteria-search">
+                    <i data-lucide="search"></i>
+
+                    <input
+                        type="search"
+                        id="criteriaSearch"
+                        placeholder="Cari kode atau nama kriteria..."
+                    >
+                </div>
+
+
+                <div class="table-responsive">
+
+                    <table class="criteria-table">
+
+                        <thead>
+                            <tr>
+                                <th>KODE</th>
+                                <th>NAMA KRITERIA</th>
+                                <th>ATRIBUT</th>
+                                <th>BOBOT</th>
+                                <th>DESKRIPSI</th>
+                                <th>AKSI</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="criteriaTableBody">
+                            <tr>
+                                <td colspan="6" class="empty-state">
+                                    Memuat kriteria...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- SAW INFORMATION -->
+            <section class="saw-information">
+
+                <div class="saw-info-icon">
+                    <i data-lucide="info"></i>
+                </div>
+
+                <div>
+                    <h3>Informasi Metode SAW</h3>
+
+                    <p>
+                        Normalisasi atribut Benefit menggunakan nilai
+                        alternatif dibagi nilai maksimum. Normalisasi atribut
+                        Cost menggunakan nilai minimum dibagi nilai alternatif.
+                        Nilai preferensi diperoleh dari penjumlahan hasil
+                        normalisasi yang dikalikan bobot setiap kriteria.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <footer class="main-footer">
+                <span>© 2026 BANSOS SMART. All rights reserved.</span>
+                <span>Decision Support System v1.0</span>
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+<!-- ADD / EDIT MODAL -->
+<div class="modal-overlay" id="criteriaModal">
+
+    <div class="modal-card">
+
+        <div class="modal-header">
+            <div>
+                <h3 id="criteriaModalTitle">Tambah Kriteria</h3>
+                <p>Masukkan informasi parameter penilaian.</p>
+            </div>
+
+            <button class="modal-close" id="closeCriteriaModal">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+
+        <form id="criteriaForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="criteriaCode">Kode Kriteria *</label>
+                    <input
+                        type="text"
+                        id="criteriaCode"
+                        placeholder="Contoh: C6"
+                        maxlength="10"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="criteriaWeight">Bobot (%) *</label>
+                    <input
+                        type="number"
+                        id="criteriaWeight"
+                        min="0.01"
+                        max="100"
+                        step="0.01"
+                        placeholder="Contoh: 15"
+                        required
+                    >
+                </div>
+
+                <div class="form-group full">
+                    <label for="criteriaName">Nama Kriteria *</label>
+                    <input
+                        type="text"
+                        id="criteriaName"
+                        maxlength="100"
+                        placeholder="Masukkan nama kriteria"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="criteriaType">Jenis Atribut *</label>
+                    <select id="criteriaType" required>
+                        <option value="">Pilih atribut</option>
+                        <option value="Benefit">Benefit</option>
+                        <option value="Cost">Cost</option>
+                    </select>
+                </div>
+
+                <div class="form-group full">
+                    <label for="criteriaDescription">Deskripsi *</label>
+                    <textarea
+                        id="criteriaDescription"
+                        rows="3"
+                        maxlength="300"
+                        placeholder="Jelaskan fungsi kriteria..."
+                        required
+                    ></textarea>
+                </div>
+
+            </div>
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="outline-button"
+                    id="cancelCriteriaButton">
+                    Batal
+                </button>
+
+                <button type="submit" class="primary-button">
+                    <i data-lucide="save"></i>
+                    Simpan Kriteria
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- DELETE MODAL -->
+<div class="modal-overlay" id="deleteCriteriaModal">
+
+    <div class="confirm-card">
+
+        <div class="confirm-icon">
+            <i data-lucide="trash-2"></i>
+        </div>
+
+        <h3>Hapus Kriteria?</h3>
+
+        <p>
+            Kriteria yang dihapus tidak dapat digunakan dalam konfigurasi
+            penilaian berikutnya. Periksa kembali sebelum melanjutkan.
+        </p>
+
+        <div class="modal-actions">
+            <button class="outline-button" id="cancelCriteriaDelete">
+                Batal
+            </button>
+
+            <button class="danger-button" id="confirmCriteriaDelete">
+                Ya, Hapus
+            </button>
+        </div>
+
+    </div>
+
+</div>
+<!-- TOAST -->
+<div class="toast" id="toast">
+    <i data-lucide="check-circle"></i>
+    <span id="toastMessage"></span>
+</div>
+<script src="../assets/js/audit.js"></script>
+<script src="../assets/js/kriteria.js"></script>
+<script src="../assets/js/global.js"></script>
+
+</body>
+</html>

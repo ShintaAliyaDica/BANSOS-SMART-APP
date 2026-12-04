@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Persetujuan Akun | BANSOS SMART</title>
+    <link rel="stylesheet" href="assets/css/admin-approval.css">
+</head>
+<body>
+
+<div class="admin-layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">B</div>
+            <span>BANSOS <strong>SMART</strong></span>
+        </div>
+
+        <div class="admin-profile">
+            <div class="profile-icon">A</div>
+            <div>
+                <strong>Admin Utama</strong>
+                <small>Administrator Sistem</small>
+            </div>
+        </div>
+
+       <nav class="admin-navigation">
+
+    <a href="admin-approval.html" class="active">
+        <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7" rx="1"/>
+                <rect x="14" y="3" width="7" height="7" rx="1"/>
+                <rect x="3" y="14" width="7" height="7" rx="1"/>
+                <rect x="14" y="14" width="7" height="7" rx="1"/>
+            </svg>
+        </span>
+        <strong>Persetujuan Akun</strong>
+    </a>
+
+    <a href="dashboard.html" class="dashboard-link">
+        <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="8" height="8" rx="1"/>
+                <rect x="14" y="3" width="7" height="5" rx="1"/>
+                <rect x="14" y="11" width="7" height="10" rx="1"/>
+                <rect x="3" y="14" width="8" height="7" rx="1"/>
+            </svg>
+        </span>
+        <strong>Dashboard</strong>
+    </a>
+
+</nav>
+
+        <button class="logout-button" id="logoutButton" type="button">
+            Keluar dari Sistem
+        </button>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <span class="breadcrumb">ADMINISTRATOR / AKUN</span>
+                <h1>Persetujuan Akun Petugas</h1>
+                <p>Kelola permohonan pendaftaran petugas BANSOS SMART.</p>
+            </div>
+
+            <div class="admin-label">ADMIN UTAMA</div>
+        </header>
+
+        <section class="summary-card">
+            <div>
+                <span>Total Permohonan Menunggu</span>
+                <h2 id="pendingCount">0</h2>
+                <small>Memerlukan pemeriksaan admin</small>
+            </div>
+            <div class="summary-icon">⌛</div>
+        </section>
+
+        <section class="table-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Daftar Pendaftar</h2>
+                    <p>Periksa informasi petugas sebelum memberikan akses.</p>
+                </div>
+
+                <button id="refreshButton" class="refresh-button" type="button">
+                    Muat Ulang
+                </button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>NO.</th>
+                            <th>NAMA PETUGAS</th>
+                            <th>EMAIL</th>
+                            <th>TANGGAL DAFTAR</th>
+                            <th>STATUS</th>
+                            <th>TINDAKAN</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="pendingTableBody">
+                        <tr>
+                            <td colspan="6" class="empty-state">
+                                Memuat data pendaftar...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="assets/js/auth.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Pastikan hanya Admin Utama yang dapat membuka halaman ini.
+    if (!Auth.requireAdmin()) {
+        return;
+    }
+
+    const tableBody = document.getElementById("pendingTableBody");
+    const pendingCount = document.getElementById("pendingCount");
+    const refreshButton = document.getElementById("refreshButton");
+    const logoutButton = document.getElementById("logoutButton");
+
+    // Mengamankan teks yang ditampilkan pada tabel.
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, function (character) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            }[character];
+        });
+    }
+
+    // Menampilkan pendaftar yang masih menunggu persetujuan.
+    function renderApplicants() {
+
+        const applicants = Auth.getPendingUsers();
+
+        pendingCount.textContent = applicants.length;
+
+        if (applicants.length === 0) {
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="6" class="empty-state">
+                        Belum ada pendaftaran yang menunggu persetujuan.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        tableBody.innerHTML = applicants.map(function (user, index) {
+
+            const registrationDate = user.registeredAt
+                ? new Date(user.registeredAt).toLocaleDateString("id-ID")
+                : "-";
+
+            return `
+                <tr>
+                    <td>${index + 1}</td>
+
+                    <td>
+                        <strong>${escapeHTML(user.name)}</strong>
+                    </td>
+
+                    <td>${escapeHTML(user.email)}</td>
+
+                    <td>${registrationDate}</td>
+
+                    <td>
+                        <span class="status-pending">Menunggu</span>
+                    </td>
+
+                    <td>
+                        <div class="action-buttons">
+
+                            <button
+                                type="button"
+                                class="approve-button"
+                                data-action="approve"
+                                data-id="${escapeHTML(user.id)}">
+                                Setujui
+                            </button>
+
+                            <button
+                                type="button"
+                                class="reject-button"
+                                data-action="reject"
+                                data-id="${escapeHTML(user.id)}">
+                                Tolak
+                            </button>
+
+                        </div>
+                    </td>
+                </tr>
+            `;
+
+        }).join("");
+    }
+
+    // Menangani tombol Setujui dan Tolak.
+    tableBody.addEventListener("click", function (event) {
+
+        const button = event.target.closest("button[data-action]");
+
+        if (!button) return;
+
+        const userId = button.dataset.id;
+        const action = button.dataset.action;
+
+        if (action === "approve") {
+
+            if (!confirm("Setujui pendaftaran petugas ini?")) {
+                return;
+            }
+
+            const result = Auth.approveUser(userId);
+
+            alert(result.message);
+
+            if (result.success) {
+                renderApplicants();
+            }
+
+        } else if (action === "reject") {
+
+            if (!confirm("Tolak pendaftaran petugas ini?")) {
+                return;
+            }
+
+            const result = Auth.rejectUser(userId);
+
+            alert(result.message);
+
+            if (result.success) {
+                renderApplicants();
+            }
+        }
+    });
+
+    // Memuat ulang daftar pendaftar.
+    refreshButton.addEventListener("click", renderApplicants);
+
+    // Logout Admin Utama.
+    logoutButton.addEventListener("click", function () {
+
+        if (confirm("Apakah kamu yakin ingin keluar dari sistem?")) {
+            Auth.logout();
+        }
+
+    });
+
+    renderApplicants();
+
+});
+</script>
+
+</body>
+</html>

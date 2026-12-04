@@ -1,0 +1,562 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hasil Perankingan | BANSOS SMART</title>
+
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/alternatif.css">
+    <link rel="stylesheet" href="../assets/css/hasil.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.4/jspdf.plugin.autotable.min.js"></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                <i data-lucide="landmark"></i>
+            </div>
+
+            <div class="brand-text">
+                <h2>BANSOS<span>SMART</span></h2>
+                <p>Decision Support System</p>
+            </div>
+
+            <button class="sidebar-close" id="closeSidebar">
+                <i data-lucide="x"></i>
+            </button>
+
+        </div>
+
+        <div class="sidebar-label">MENU UTAMA</div>
+
+        <nav class="navigation">
+
+            <a href="../dashboard.html" class="nav-link">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="alternatif.html" class="nav-link">
+                <i data-lucide="users"></i>
+                <span>Data Alternatif</span>
+            </a>
+
+            <a href="kriteria.html" class="nav-link">
+                <i data-lucide="list-checks"></i>
+                <span>Data Kriteria</span>
+            </a>
+
+            <a href="penilaian.html" class="nav-link">
+                <i data-lucide="clipboard-list"></i>
+                <span>Data Penilaian</span>
+            </a>
+
+            <div class="sidebar-label">PROSES SPK</div>
+
+            <a href="perhitungan.html" class="nav-link">
+                <i data-lucide="calculator"></i>
+                <span>Perhitungan SAW</span>
+            </a>
+
+            <a href="hasil.html" class="nav-link active">
+                <i data-lucide="trophy"></i>
+                <span>Hasil Perankingan</span>
+            </a>
+
+            <div class="sidebar-label">MANAJEMEN</div>
+
+            <a href="laporan.html" class="nav-link">
+                <i data-lucide="file-chart-column"></i>
+                <span>Laporan</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <i data-lucide="history"></i>
+                <span>Riwayat Aktivitas</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <i data-lucide="settings"></i>
+                <span>Pengaturan</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="help-card">
+
+                <div class="help-icon">
+                    <i data-lucide="headset"></i>
+                </div>
+
+                <h4>Butuh Bantuan?</h4>
+
+                <p>Lihat panduan hasil perankingan.</p>
+
+                <button id="helpButton">
+                    Pusat Bantuan
+                    <i data-lucide="arrow-up-right"></i>
+                </button>
+
+            </div>
+
+            <div class="sidebar-footer">
+                <span class="online-dot"></span>
+                Sistem Administrasi
+                <span class="version">v1.0</span>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <div class="header-left">
+
+                <button class="icon-button mobile-menu" id="menuToggle">
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <div>
+
+                    <div class="breadcrumb">
+                        Aplikasi
+                        <i data-lucide="chevron-right"></i>
+                        Hasil Perankingan
+                    </div>
+
+                    <h1>Hasil Perankingan</h1>
+
+                    <p class="header-subtitle">
+                        Daftar prioritas calon penerima berdasarkan metode SAW.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="header-right">
+
+                <div class="header-date">
+                    <i data-lucide="calendar-days"></i>
+                    <span id="currentDate"></span>
+                </div>
+
+                <button class="icon-button" id="notificationButton">
+                    <i data-lucide="bell"></i>
+                </button>
+
+                <div class="profile">
+
+                    <div class="avatar">A</div>
+
+                    <div class="profile-info">
+                        <strong>Administrator</strong>
+                        <span>Super Admin</span>
+                    </div>
+
+                    <i data-lucide="chevron-down" class="profile-arrow"></i>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- CONTENT -->
+        <section class="page-content">
+
+            <!-- INTRO -->
+            <section class="ranking-intro">
+
+                <div class="ranking-intro-content">
+
+                    <span class="ranking-eyebrow">
+                        <i data-lucide="award"></i>
+                        HASIL ANALISIS SISTEM
+                    </span>
+
+                    <h2>Prioritas Penerima Bantuan Sosial</h2>
+
+                    <p>
+                        Hasil pemeringkatan calon penerima berdasarkan
+                        nilai preferensi menggunakan metode
+                        Simple Additive Weighting (SAW).
+                    </p>
+
+                    <div class="ranking-intro-info">
+                        <span>
+                            <i data-lucide="calculator"></i>
+                            Metode SAW
+                        </span>
+
+                        <span>
+                            <i data-lucide="shield-check"></i>
+                            Berbasis Data Penilaian
+                        </span>
+                    </div>
+
+                </div>
+
+                <div class="ranking-intro-illustration">
+                    <div class="ranking-trophy-circle">
+                        <i data-lucide="trophy"></i>
+                    </div>
+
+                    <span>TRANSPARAN</span>
+                    <small>Terukur dan sistematis</small>
+                </div>
+
+            </section>
+
+
+            <!-- SUMMARY -->
+            <section class="ranking-statistics">
+
+                <article class="ranking-stat-card">
+
+                    <div class="ranking-stat-icon blue">
+                        <i data-lucide="users"></i>
+                    </div>
+
+                    <div>
+                        <span>Total Alternatif Dihitung</span>
+                        <h3 id="totalRanked">0</h3>
+                        <small>Alternatif dalam hasil SAW</small>
+                    </div>
+
+                </article>
+
+
+                <article class="ranking-stat-card">
+
+                    <div class="ranking-stat-icon green">
+                        <i data-lucide="check-circle"></i>
+                    </div>
+
+                    <div>
+                        <span>Nilai Tertinggi</span>
+                        <h3 id="highestScore">0</h3>
+                        <small>Skor preferensi tertinggi</small>
+                    </div>
+
+                </article>
+
+
+                <article class="ranking-stat-card">
+
+                    <div class="ranking-stat-icon orange">
+                        <i data-lucide="trophy"></i>
+                    </div>
+
+                    <div>
+                        <span>Peringkat Pertama</span>
+                        <h3 id="firstRankName">-</h3>
+                        <small id="firstRankId">Belum tersedia</small>
+                    </div>
+
+                </article>
+
+
+                <article class="ranking-stat-card">
+
+                    <div class="ranking-stat-icon purple">
+                        <i data-lucide="clock"></i>
+                    </div>
+
+                    <div>
+                        <span>Terakhir Dihitung</span>
+                        <h3 id="lastCalculated">-</h3>
+                        <small id="calculationDate">Belum ada perhitungan</small>
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- WARNING -->
+            <section class="ranking-notice" id="rankingNotice">
+
+                <i data-lucide="info"></i>
+
+                <div>
+                    <strong>Informasi hasil perankingan</strong>
+                    <p>
+                        Peringkat merupakan prioritas relatif berdasarkan
+                        kriteria dan bobot yang telah ditentukan.
+                        Hasil ini bukan penetapan otomatis penerima bantuan.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- TOP THREE -->
+            <section class="top-ranking-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-eyebrow">TOP PRIORITAS</span>
+                        <h2>3 Peringkat Teratas</h2>
+                        <p>Alternatif dengan nilai preferensi tertinggi.</p>
+                    </div>
+
+                    <span class="top-ranking-badge">
+                        <i data-lucide="medal"></i>
+                        TOP 3
+                    </span>
+
+                </div>
+
+                <div class="top-ranking-grid" id="topRankingGrid">
+
+                    <div class="ranking-placeholder">
+                        Belum ada hasil perankingan.
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- CHART -->
+            <section class="ranking-chart-panel">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-eyebrow">VISUALISASI DATA</span>
+                        <h2>Grafik Perbandingan Nilai</h2>
+                        <p>Perbandingan skor preferensi setiap alternatif.</p>
+                    </div>
+
+                    <span class="chart-badge">SAW Analysis</span>
+
+                </div>
+
+                <div class="ranking-chart-container">
+                    <canvas id="rankingChart"></canvas>
+                </div>
+
+                <div class="chart-caption">
+                    Nilai preferensi lebih tinggi menunjukkan prioritas
+                    relatif lebih tinggi dalam model perhitungan.
+                </div>
+
+            </section>
+
+
+            <!-- TABLE -->
+            <section class="ranking-table-panel">
+
+                <div class="ranking-table-heading">
+
+                    <div>
+                        <span class="section-eyebrow">DATA PERINGKAT</span>
+                        <h2>Daftar Hasil Perankingan</h2>
+                        <p>Seluruh alternatif yang berhasil dihitung oleh sistem.</p>
+                    </div>
+
+                    <div class="ranking-export-buttons">
+
+                        <button class="export-button excel" id="exportExcel">
+                            <i data-lucide="file-spreadsheet"></i>
+                            Export Excel
+                        </button>
+
+                        <button class="export-button pdf" id="exportPDF">
+                            <i data-lucide="file-pdf"></i>
+                            Export PDF
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FILTER -->
+                <div class="ranking-filters">
+
+                    <div class="ranking-search">
+                        <i data-lucide="search"></i>
+
+                        <input
+                            type="text"
+                            id="rankingSearch"
+                            placeholder="Cari nama atau ID alternatif..."
+                        >
+                    </div>
+
+                    <select id="rankingFilter">
+                        <option value="all">Semua Peringkat</option>
+                        <option value="top3">Top 3</option>
+                        <option value="others">Peringkat Lainnya</option>
+                    </select>
+
+                    <button class="refresh-ranking" id="refreshRanking">
+                        <i data-lucide="refresh-cw"></i>
+                        Perbarui
+                    </button>
+
+                </div>
+
+
+                <!-- TABLE -->
+                <div class="ranking-table-responsive">
+
+                    <table class="ranking-table">
+
+                        <thead>
+                            <tr>
+                                <th>PERINGKAT</th>
+                                <th>ID ALTERNATIF</th>
+                                <th>NAMA CALON PENERIMA</th>
+                                <th>WILAYAH</th>
+                                <th>NILAI PREFERENSI</th>
+                                <th>KATEGORI</th>
+                                <th>AKSI</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="rankingTableBody">
+
+                            <tr>
+                                <td colspan="7" class="ranking-empty">
+                                    Belum ada data hasil perankingan.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <div class="ranking-table-footer">
+
+                    <span id="rankingTableInfo">
+                        Menampilkan 0 data
+                    </span>
+
+                    <div id="rankingPagination"></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- EXCLUDED -->
+            <section class="excluded-panel">
+
+                <div class="excluded-heading">
+
+                    <div class="excluded-icon">
+                        <i data-lucide="alert-circle"></i>
+                    </div>
+
+                    <div>
+                        <h3>Alternatif Belum Masuk Perhitungan</h3>
+                        <p>
+                            Calon penerima dengan penilaian yang belum lengkap.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div id="excludedList">
+                    <p class="excluded-empty">
+                        Belum ada informasi alternatif yang dikecualikan.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="main-footer">
+
+                <span>© 2026 BANSOS SMART. All rights reserved.</span>
+
+                <span>Decision Support System v1.0</span>
+
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- OVERLAY -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+<!-- DETAIL MODAL -->
+<div class="ranking-modal-overlay" id="rankingDetailModal">
+
+    <div class="ranking-modal">
+
+        <div class="ranking-modal-header">
+
+            <div>
+                <span class="section-eyebrow">DETAIL HASIL</span>
+                <h2>Detail Perankingan</h2>
+            </div>
+
+            <button id="closeRankingModal">
+                <i data-lucide="x"></i>
+            </button>
+
+        </div>
+
+        <div id="rankingDetailContent"></div>
+
+    </div>
+
+</div>
+
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+
+    <i data-lucide="check-circle"></i>
+
+    <span id="toastMessage"></span>
+
+</div>
+
+
+<script src=<script src="../assets/js/audit.js"></script>
+<script src="../assets/js/hasil.js"></script>"../assets/js/audit.js"></script>
+
+</body>
+</html>

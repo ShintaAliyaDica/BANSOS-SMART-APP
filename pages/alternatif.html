@@ -1,0 +1,833 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manajemen data calon penerima BANSOS SMART">
+
+    <title>Data Alternatif | BANSOS SMART</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/alternatif.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="alternatif-page">
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i data-lucide="landmark"></i>
+            </div>
+
+            <div class="brand-text">
+                <h2>BANSOS<span>SMART</span></h2>
+                <p>Decision Support System</p>
+            </div>
+
+            <button class="sidebar-close" id="closeSidebar">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+        <div class="sidebar-label">MENU UTAMA</div>
+
+        <nav class="navigation">
+
+            <a href="../dashboard.html" class="nav-link">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="alternatif.html" class="nav-link active">
+                <i data-lucide="users"></i>
+                <span>Data Alternatif</span>
+            </a>
+
+            <a href="kriteria.html" class="nav-link">
+                <i data-lucide="list-checks"></i>
+                <span>Data Kriteria</span>
+            </a>
+
+            <a href="penilaian.html" class="nav-link">
+                <i data-lucide="clipboard-list"></i>
+                <span>Data Penilaian</span>
+            </a>
+
+            <div class="sidebar-label">PROSES SPK</div>
+
+            <a href="perhitungan.html" class="nav-link">
+                <i data-lucide="calculator"></i>
+                <span>Perhitungan SAW</span>
+            </a>
+
+            <a href="hasil.html" class="nav-link">
+                <i data-lucide="trophy"></i>
+                <span>Hasil Perankingan</span>
+            </a>
+
+            <div class="sidebar-label">MANAJEMEN</div>
+
+            <a href="laporan.html" class="nav-link">
+                <i data-lucide="file-chart-column"></i>
+                <span>Laporan</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <i data-lucide="history"></i>
+                <span>Riwayat Aktivitas</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <i data-lucide="settings"></i>
+                <span>Pengaturan</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="help-card">
+                <div class="help-icon">
+                    <i data-lucide="headset"></i>
+                </div>
+
+                <h4>Butuh Bantuan?</h4>
+                <p>Kelola data calon penerima dengan mudah.</p>
+
+                <button type="button" id="helpButton">
+                    Pusat Bantuan
+                    <i data-lucide="arrow-up-right"></i>
+                </button>
+            </div>
+
+            <div class="sidebar-footer">
+                <span class="online-dot"></span>
+                Sistem Administrasi
+                <span class="version">v1.0</span>
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="header-left">
+
+                <button class="icon-button mobile-menu" id="menuToggle">
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <div>
+                    <div class="breadcrumb">
+                        Aplikasi
+                        <i data-lucide="chevron-right"></i>
+                        Data Alternatif
+                    </div>
+
+                    <h1>Data Alternatif</h1>
+
+                    <p class="header-subtitle">
+                        Kelola informasi calon penerima bantuan sosial.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="header-right">
+
+                <div class="header-date">
+                    <i data-lucide="calendar-days"></i>
+                    <span id="currentDate"></span>
+                </div>
+
+                <button class="icon-button" id="notificationButton">
+                    <i data-lucide="bell"></i>
+                </button>
+
+                <div class="profile">
+                    <div class="avatar">A</div>
+
+                    <div class="profile-info">
+                        <strong>Administrator</strong>
+                        <span>Super Admin</span>
+                    </div>
+
+                    <i data-lucide="chevron-down" class="profile-arrow"></i>
+                </div>
+
+            </div>
+
+        </header>
+
+        <section class="page-content">
+
+            <!-- PAGE INTRO -->
+            <section class="alternative-intro">
+
+                <div>
+
+                    <span class="intro-label">
+                        <i data-lucide="database"></i>
+                        MANAJEMEN DATA
+                    </span>
+
+                    <h2>Data Calon Penerima</h2>
+
+                    <p>
+                        Kelola, periksa, dan perbarui informasi masyarakat
+                        yang menjadi alternatif dalam proses seleksi bantuan sosial.
+                    </p>
+
+                </div>
+
+                <button class="primary-button" id="addButton">
+                    <i data-lucide="plus"></i>
+                    Tambah Calon Penerima
+                </button>
+
+            </section>
+
+            <!-- STATISTICS -->
+            <section class="alternative-stats">
+
+                <article class="mini-stat">
+                    <div class="mini-stat-icon blue">
+                        <i data-lucide="users"></i>
+                    </div>
+
+                    <div>
+                        <span>Total Alternatif</span>
+                        <h3 id="totalCount">0</h3>
+                        <small>Seluruh data terdaftar</small>
+                    </div>
+                </article>
+
+                <article class="mini-stat">
+                    <div class="mini-stat-icon green">
+                        <i data-lucide="user-check"></i>
+                    </div>
+
+                    <div>
+                        <span>Terverifikasi</span>
+                        <h3 id="verifiedCount">0</h3>
+                        <small>Data sudah diperiksa</small>
+                    </div>
+                </article>
+
+                <article class="mini-stat">
+                    <div class="mini-stat-icon orange">
+                        <i data-lucide="clock"></i>
+                    </div>
+
+                    <div>
+                        <span>Menunggu Verifikasi</span>
+                        <h3 id="pendingCount">0</h3>
+                        <small>Perlu pemeriksaan</small>
+                    </div>
+                </article>
+
+                <article class="mini-stat">
+                    <div class="mini-stat-icon purple">
+                        <i data-lucide="map-pin"></i>
+                    </div>
+
+                    <div>
+                        <span>Wilayah Terdaftar</span>
+                        <h3 id="regionCount">0</h3>
+                        <small>Wilayah berbeda</small>
+                    </div>
+                </article>
+
+            </section>
+
+            <!-- DATA TABLE -->
+            <section class="panel alternative-panel">
+
+                <div class="alternative-panel-header">
+
+                    <div>
+                        <h3>Daftar Calon Penerima</h3>
+                        <p>Informasi alternatif yang digunakan dalam sistem SPK.</p>
+                    </div>
+
+                    <div class="table-actions">
+
+                        <button class="outline-button" id="exportButton">
+                            <i data-lucide="download"></i>
+                            Export CSV
+                        </button>
+
+                        <button class="outline-button" id="refreshButton">
+                            <i data-lucide="refresh-cw"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- FILTER -->
+                <div class="filter-toolbar">
+
+                    <div class="search-box">
+                        <i data-lucide="search"></i>
+
+                        <input
+                            type="search"
+                            id="searchInput"
+                            placeholder="Cari nama atau ID alternatif..."
+                        >
+                    </div>
+
+                    <select id="regionFilter">
+                        <option value="">Semua Wilayah</option>
+                    </select>
+
+                    <select id="statusFilter">
+                        <option value="">Semua Status</option>
+                        <option value="Terverifikasi">Terverifikasi</option>
+                        <option value="Menunggu">Menunggu</option>
+                    </select>
+
+                </div>
+
+                <!-- TABLE -->
+                <div class="table-responsive">
+
+                    <table class="alternative-table">
+
+                        <thead>
+                            <tr>
+                                <th>ID ALTERNATIF</th>
+                                <th>NAMA CALON PENERIMA</th>
+                                <th>WILAYAH</th>
+                                <th>PENGHASILAN</th>
+                                <th>TANGGUNGAN</th>
+                                <th>STATUS</th>
+                                <th>AKSI</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="alternativeTableBody">
+                            <tr>
+                                <td colspan="7" class="empty-state">
+                                    Memuat data...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- PAGINATION -->
+                <div class="table-footer">
+
+                    <span id="tableInfo">
+                        Menampilkan data
+                    </span>
+
+                    <div class="pagination" id="pagination"></div>
+
+                </div>
+
+            </section>
+
+            <footer class="main-footer">
+                <span>© 2026 BANSOS SMART. All rights reserved.</span>
+                <span>Decision Support System <strong>v1.0</strong></span>
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- ADD / EDIT MODAL -->
+<div class="modal-overlay" id="formModal">
+
+    <div class="modal-card">
+
+        <div class="modal-header">
+
+            <div>
+                <h3 id="modalTitle">Tambah Calon Penerima</h3>
+                <p>Lengkapi informasi calon penerima bantuan sosial.</p>
+            </div>
+
+            <button class="modal-close" id="closeModal">
+                <i data-lucide="x"></i>
+            </button>
+
+        </div>
+
+        <form id="alternativeForm">
+
+            <div class="form-grid">
+
+                <!-- NAMA -->
+                <div class="form-group full">
+                    <label for="name">Nama Lengkap *</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        maxlength="100"
+                        placeholder="Masukkan nama lengkap"
+                        required
+                    >
+                </div>
+
+                <!-- WILAYAH -->
+                <div class="form-group">
+                    <label for="region">Kecamatan / Wilayah *</label>
+
+                    <select id="region" required>
+                        <option value="">Pilih wilayah</option>
+                        <option>Medan Tembung</option>
+                        <option>Medan Denai</option>
+                        <option>Medan Area</option>
+                        <option>Medan Amplas</option>
+                        <option>Medan Kota</option>
+                        <option>Medan Johor</option>
+                        <option>Medan Selayang</option>
+                        <option>Medan Sunggal</option>
+                    </select>
+                </div>
+
+                <!-- PENGHASILAN -->
+                <div class="form-group">
+                    <label for="income">Penghasilan per Bulan *</label>
+
+                    <input
+                        type="number"
+                        id="income"
+                        min="0"
+                        placeholder="Contoh: 1200000"
+                        required
+                    >
+                </div>
+
+                <!-- TANGGUNGAN -->
+                <div class="form-group">
+                    <label for="dependents">Jumlah Tanggungan *</label>
+
+                    <input
+                        type="number"
+                        id="dependents"
+                        min="0"
+                        max="30"
+                        step="1"
+                        placeholder="Contoh: 4"
+                        required
+                    >
+                </div>
+
+                <!-- PEKERJAAN -->
+                <div class="form-group">
+                    <label for="occupation">Pekerjaan *</label>
+
+                    <select id="occupation" required>
+                        <option value="">Pilih pekerjaan</option>
+                        <option>Tidak bekerja</option>
+                        <option>Buruh harian</option>
+                        <option>Petani</option>
+                        <option>Pedagang kecil</option>
+                        <option>Pekerja informal</option>
+                        <option>Karyawan swasta</option>
+                        <option>Wiraswasta</option>
+                        <option>Lainnya</option>
+                    </select>
+                </div>
+
+                <!-- C2: KONDISI RUMAH -->
+                <div class="form-group">
+                    <label for="houseCondition">Kondisi Rumah *</label>
+
+                    <select id="houseCondition" required>
+                        <option value="">Pilih kondisi rumah</option>
+                        <option value="1">Sangat layak</option>
+                        <option value="2">Layak</option>
+                        <option value="3">Kurang layak</option>
+                        <option value="4">Tidak layak</option>
+                        <option value="5">Sangat tidak layak</option>
+                    </select>
+                </div>
+
+                <!-- C5: KONDISI SOSIAL KELUARGA -->
+                <div class="form-group full">
+
+                    <label>
+                        Kondisi Sosial Keluarga (C5) *
+                    </label>
+
+                    <p class="social-description">
+                        Centang indikator yang sesuai dengan kondisi
+                        sosial calon penerima berdasarkan hasil pemeriksaan.
+                    </p>
+
+                    <div class="social-indicators">
+
+                        <label class="social-indicator-item">
+                            <input
+                                type="checkbox"
+                                name="socialIndicators"
+                                value="disability"
+                            >
+
+                            <span>
+                                Anggota keluarga penyandang disabilitas
+                                yang membutuhkan dukungan.
+                            </span>
+                        </label>
+
+                        <label class="social-indicator-item">
+                            <input
+                                type="checkbox"
+                                name="socialIndicators"
+                                value="chronic"
+                            >
+
+                            <span>
+                                Anggota keluarga dengan penyakit kronis
+                                yang membutuhkan perawatan berkelanjutan.
+                            </span>
+                        </label>
+
+                        <label class="social-indicator-item">
+                            <input
+                                type="checkbox"
+                                name="socialIndicators"
+                                value="elderly"
+                            >
+
+                            <span>
+                                Lansia hidup sendiri atau tidak memiliki
+                                pendamping.
+                            </span>
+                        </label>
+
+                        <label class="social-indicator-item">
+                            <input
+                                type="checkbox"
+                                name="socialIndicators"
+                                value="child"
+                            >
+
+                            <span>
+                                Anak yatim, piatu, atau anak tanpa
+                                pengasuhan yang memadai.
+                            </span>
+                        </label>
+
+                        <label class="social-indicator-item">
+                            <input
+                                type="checkbox"
+                                name="socialIndicators"
+                                value="other"
+                            >
+
+                            <span>
+                                Kerentanan sosial berat lainnya
+                                yang dapat dibuktikan.
+                            </span>
+                        </label>
+
+                    </div>
+
+                    <small>
+                        Setiap indikator yang terpenuhi dihitung sebagai
+                        satu poin. Jika tidak ada indikator yang terpenuhi,
+                        skor C5 adalah 1.
+                    </small>
+
+                    <div class="social-score-preview">
+
+                        <strong>Skor C5:</strong>
+
+                        <span id="socialScorePreview">
+                            1 - Sangat baik
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <!-- STATUS VERIFIKASI -->
+             <div class="form-group">
+    <label for="status">Status Verifikasi</label>
+
+    <select id="status">
+        <option value="Menunggu">Menunggu</option>
+        <option value="Terverifikasi">Terverifikasi</option>
+        <option value="Ditolak">Ditolak</option>
+    </select>
+
+    <small>
+        Pilih status verifikasi berdasarkan hasil pemeriksaan data dan dokumen calon penerima.
+    </small>
+</div>
+
+                <!-- ALAMAT -->
+                <div class="form-group full">
+
+                    <label for="address">Alamat Lengkap *</label>
+
+                    <textarea
+                        id="address"
+                        rows="3"
+                        maxlength="300"
+                        placeholder="Masukkan alamat secara umum"
+                        required
+                    ></textarea>
+
+                </div>
+
+            </div>
+
+            <!-- DOKUMEN PENDUKUNG -->
+            <div class="form-group full document-upload-section">
+
+                <div class="document-section-heading">
+
+                    <h4>Dokumen Pendukung Calon Penerima *</h4>
+
+                    <p>
+                        Petugas desa wajib melengkapi seluruh kelompok
+                        dokumen sebagai bukti pendukung proses verifikasi
+                        calon penerima.
+                    </p>
+
+                </div>
+
+                <!-- 1. BUKTI PENGHASILAN -->
+                <div class="document-upload-group">
+
+                    <label for="incomeDocument">
+                        1. Bukti Penghasilan Keluarga *
+                    </label>
+
+                    <input
+                        type="file"
+                        id="incomeDocument"
+                        accept=".pdf,.jpg,.jpeg,.png"
+                        data-required-document="income"
+                    >
+
+                    <small>
+                        Slip gaji atau surat keterangan penghasilan keluarga.
+                        Format: PDF, JPG, JPEG, atau PNG.
+                    </small>
+
+                </div>
+
+                <!-- 2. FOTO KONDISI RUMAH -->
+                <div class="document-upload-group">
+
+                    <label for="housePhotos">
+                        2. Foto Kondisi Rumah *
+                    </label>
+
+                    <input
+                        type="file"
+                        id="housePhotos"
+                        accept=".jpg,.jpeg,.png"
+                        multiple
+                        data-required-document="house"
+                    >
+
+                    <small>
+                        Unggah foto bagian dalam dan/atau luar rumah.
+                        Format: JPG, JPEG, atau PNG.
+                    </small>
+
+                </div>
+
+                <!-- 3. KARTU KELUARGA -->
+                <div class="document-upload-group">
+
+                    <label for="familyCard">
+                        3. Kartu Keluarga (KK) *
+                    </label>
+
+                    <input
+                        type="file"
+                        id="familyCard"
+                        accept=".pdf,.jpg,.jpeg,.png"
+                        data-required-document="family"
+                    >
+
+                    <small>
+                        Dokumen untuk memeriksa identitas dan jumlah
+                        anggota keluarga.
+                        Format: PDF, JPG, JPEG, atau PNG.
+                    </small>
+
+                </div>
+
+                <!-- 4. DOKUMEN PENDUKUNG LAINNYA -->
+                <div class="document-upload-group">
+
+                    <label for="otherDocuments">
+                        4. Dokumen Pendukung Lainnya *
+                    </label>
+
+                    <input
+                        type="file"
+                        id="otherDocuments"
+                        accept=".pdf,.jpg,.jpeg,.png"
+                        multiple
+                        data-required-document="other"
+                    >
+
+                    <small>
+                        Surat keterangan desa atau dokumen lain yang relevan.
+                        Format: PDF, JPG, JPEG, atau PNG.
+                    </small>
+
+                </div>
+
+                <!-- STATUS DOKUMEN -->
+                <div
+                    id="documentStatus"
+                    class="document-status"
+                    aria-live="polite"
+                >
+                    <small>
+                        Status dokumen yang sudah tersimpan
+                        akan ditampilkan di sini.
+                    </small>
+                </div>
+
+                <!-- PESAN VALIDASI -->
+                <p
+                    id="documentError"
+                    class="document-upload-error"
+                    role="alert"
+                    style="display: none;"
+                ></p>
+
+                <p class="document-upload-note">
+                    * Seluruh kelompok dokumen wajib dilengkapi
+                    sebelum data calon penerima dapat disimpan.
+                </p>
+
+            </div>
+
+            <!-- MODAL ACTIONS -->
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="outline-button"
+                    id="cancelButton"
+                >
+                    Batal
+                </button>
+
+                <button
+                    type="submit"
+                    class="primary-button"
+                    id="saveButton"
+                >
+                    <i data-lucide="save"></i>
+                    Simpan Data
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="modal-overlay" id="detailModal">
+
+    <div class="modal-card detail-card">
+
+        <div class="modal-header">
+
+            <div>
+                <h3>Detail Calon Penerima</h3>
+                <p>Informasi lengkap data alternatif.</p>
+            </div>
+
+            <button class="modal-close" id="closeDetail">
+                <i data-lucide="x"></i>
+            </button>
+
+        </div>
+
+        <div id="detailContent"></div>
+
+    </div>
+
+</div>
+
+<!-- DELETE CONFIRMATION -->
+<div class="modal-overlay" id="deleteModal">
+
+    <div class="confirm-card">
+
+        <div class="confirm-icon">
+            <i data-lucide="trash-2"></i>
+        </div>
+
+        <h3>Hapus Data Alternatif?</h3>
+
+        <p>
+            Data yang dihapus dari penyimpanan demo tidak dapat
+            dikembalikan melalui aplikasi ini.
+        </p>
+
+        <div class="modal-actions">
+
+            <button class="outline-button" id="cancelDelete">
+                Batal
+            </button>
+
+            <button class="danger-button" id="confirmDelete">
+                Ya, Hapus
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+
+    <i data-lucide="check-circle"></i>
+
+    <span id="toastMessage"></span>
+
+</div>
+
+<!-- JAVASCRIPT -->
+<script src="../assets/js/audit.js"></script>
+<script src="../assets/js/alternatif.js"></script>
+
+</body>
+</html>

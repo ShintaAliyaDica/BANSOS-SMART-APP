@@ -1,0 +1,745 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Halaman pemantauan dan riwayat aktivitas sistem BANSOS SMART."
+    >
+
+    <meta name="theme-color" content="#102B4E">
+
+    <title>Riwayat Aktivitas | BANSOS SMART</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/alternatif.css">
+    <link rel="stylesheet" href="../assets/css/riwayat.css">
+
+    <!-- ICON -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- =====================================
+         SIDEBAR
+    ====================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <!-- BRAND -->
+        <div class="brand">
+
+            <div class="brand-icon">
+                <i data-lucide="landmark"></i>
+            </div>
+
+            <div class="brand-text">
+                <h2>BANSOS<span>SMART</span></h2>
+                <p>Decision Support System</p>
+            </div>
+
+            <button
+                type="button"
+                class="sidebar-close"
+                id="closeSidebar"
+                aria-label="Tutup menu"
+            >
+                <i data-lucide="x"></i>
+            </button>
+
+        </div>
+
+        <!-- NAVIGATION -->
+        <nav class="navigation" aria-label="Navigasi utama">
+
+            <div class="sidebar-label">
+                MENU UTAMA
+            </div>
+
+            <a href="../dashboard.html" class="nav-link">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="alternatif.html" class="nav-link">
+                <i data-lucide="users"></i>
+                <span>Data Alternatif</span>
+            </a>
+
+            <a href="kriteria.html" class="nav-link">
+                <i data-lucide="list-checks"></i>
+                <span>Data Kriteria</span>
+            </a>
+
+            <a href="penilaian.html" class="nav-link">
+                <i data-lucide="clipboard-list"></i>
+                <span>Data Penilaian</span>
+            </a>
+
+            <div class="sidebar-label">
+                PROSES SPK
+            </div>
+
+            <a href="perhitungan.html" class="nav-link">
+                <i data-lucide="calculator"></i>
+                <span>Perhitungan SAW</span>
+            </a>
+
+            <a href="hasil.html" class="nav-link">
+                <i data-lucide="trophy"></i>
+                <span>Hasil Perankingan</span>
+            </a>
+
+            <div class="sidebar-label">
+                MANAJEMEN
+            </div>
+
+            <a href="laporan.html" class="nav-link">
+                <i data-lucide="file-chart-column"></i>
+                <span>Laporan</span>
+            </a>
+
+            <a
+                href="riwayat.html"
+                class="nav-link active"
+                aria-current="page"
+            >
+                <i data-lucide="history"></i>
+                <span>Riwayat Aktivitas</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <i data-lucide="settings"></i>
+                <span>Pengaturan</span>
+            </a>
+
+        </nav>
+
+        <!-- SIDEBAR BOTTOM -->
+        <div class="sidebar-bottom">
+
+            <div class="help-card">
+
+                <div class="help-icon">
+                    <i data-lucide="shield-check"></i>
+                </div>
+
+                <h4>Keamanan Sistem</h4>
+
+                <p>
+                    Pantau aktivitas pengelolaan data.
+                </p>
+
+                <button
+                    type="button"
+                    id="helpButton"
+                >
+                    Informasi Sistem
+                    <i data-lucide="arrow-up-right"></i>
+                </button>
+
+            </div>
+
+            <div class="sidebar-footer">
+                <span class="online-dot"></span>
+                Sistem Administrasi
+                <span class="version">v1.0</span>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="header-left">
+
+                <button
+                    type="button"
+                    class="icon-button mobile-menu"
+                    id="menuToggle"
+                    aria-label="Buka menu"
+                >
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <div>
+
+                    <div class="breadcrumb">
+                        <span>Aplikasi</span>
+                        <i data-lucide="chevron-right"></i>
+                        <span>Riwayat Aktivitas</span>
+                    </div>
+
+                    <h1>Riwayat Aktivitas</h1>
+
+                    <p class="header-subtitle">
+                        Pantau dan telusuri aktivitas pengelolaan sistem.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="header-right">
+
+                <div class="header-date">
+                    <i data-lucide="calendar-days"></i>
+                    <span id="currentDate"></span>
+                </div>
+
+                <button
+                    type="button"
+                    class="icon-button"
+                    id="notificationButton"
+                    aria-label="Notifikasi"
+                >
+                    <i data-lucide="bell"></i>
+                </button>
+
+                <div class="profile">
+
+                    <div class="avatar">A</div>
+
+                    <div class="profile-info">
+                        <strong>Administrator</strong>
+                        <span>Super Admin</span>
+                    </div>
+
+                    <i
+                        data-lucide="chevron-down"
+                        class="profile-arrow"
+                    ></i>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =====================================
+             PAGE CONTENT
+        ====================================== -->
+
+        <section class="page-content">
+
+            <!-- =================================
+                 HERO SECTION
+            ================================== -->
+
+            <section class="activity-hero">
+
+                <div class="activity-hero-content">
+
+                    <span class="activity-eyebrow">
+                        <i data-lucide="shield-check"></i>
+                        SYSTEM AUDIT & MONITORING
+                    </span>
+
+                    <h2>
+                        Semua Aktivitas dalam Satu Tempat
+                    </h2>
+
+                    <p>
+                        Pantau aktivitas administrator, perubahan data
+                        calon penerima, pengelolaan kriteria, penilaian,
+                        dan proses perhitungan SAW.
+                    </p>
+
+                    <div class="activity-hero-info">
+
+                        <span class="activity-live-dot"></span>
+
+                        Monitoring Aktivitas Sistem
+
+                    </div>
+
+                </div>
+
+                <div class="activity-hero-icon">
+                    <i data-lucide="history"></i>
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 STATISTICS
+            ================================== -->
+
+            <section
+                class="activity-statistics"
+                aria-label="Statistik aktivitas hari ini"
+            >
+
+                <!-- TOTAL -->
+                <article class="activity-stat-card">
+
+                    <div class="activity-stat-icon blue">
+                        <i data-lucide="activity"></i>
+                    </div>
+
+                    <div>
+                        <span>Total Aktivitas</span>
+
+                        <h3 id="totalActivities">0</h3>
+
+                        <small>Aktivitas hari ini</small>
+                    </div>
+
+                </article>
+
+
+                <!-- CREATE -->
+                <article class="activity-stat-card">
+
+                    <div class="activity-stat-icon green">
+                        <i data-lucide="plus-circle"></i>
+                    </div>
+
+                    <div>
+                        <span>Penambahan</span>
+
+                        <h3 id="totalCreate">0</h3>
+
+                        <small>Aktivitas tambah data hari ini</small>
+                    </div>
+
+                </article>
+
+
+                <!-- UPDATE -->
+                <article class="activity-stat-card">
+
+                    <div class="activity-stat-icon orange">
+                        <i data-lucide="file-pen-line"></i>
+                    </div>
+
+                    <div>
+                        <span>Perubahan</span>
+
+                        <h3 id="totalUpdate">0</h3>
+
+                        <small>Aktivitas edit data hari ini</small>
+                    </div>
+
+                </article>
+
+
+                <!-- CALCULATION -->
+                <article class="activity-stat-card">
+
+                    <div class="activity-stat-icon purple">
+                        <i data-lucide="calculator"></i>
+                    </div>
+
+                    <div>
+                        <span>Proses SAW</span>
+
+                        <h3 id="totalCalculation">0</h3>
+
+                        <small>Perhitungan hari ini</small>
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- =================================
+                 DAILY ACTIVITY - 7 DAYS
+            ================================== -->
+
+            <section
+                class="daily-activity-panel"
+                aria-label="Ringkasan aktivitas tujuh hari"
+            >
+
+                <div class="daily-activity-header">
+
+                    <div>
+
+                        <span class="activity-section-label">
+                            DAILY ACTIVITY MONITORING
+                        </span>
+
+                        <h2>
+                            Ringkasan Aktivitas 7 Hari Terakhir
+                        </h2>
+
+                        <p>
+                            Jumlah aktivitas yang tercatat
+                            secara terpisah untuk setiap hari.
+                        </p>
+
+                    </div>
+
+                    <div class="daily-activity-total">
+
+                        <span>Total 7 Hari</span>
+
+                        <strong id="totalSevenDays">0</strong>
+
+                        <small>Aktivitas</small>
+
+                    </div>
+
+                </div>
+
+                <!-- DIISI OLEH JAVASCRIPT -->
+                <div
+                    class="daily-activity-grid"
+                    id="dailyActivityGrid"
+                    aria-live="polite"
+                >
+
+                    <!-- Kartu aktivitas harian dibuat otomatis -->
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 ACTIVITY MANAGEMENT
+            ================================== -->
+
+            <section class="activity-panel">
+
+                <!-- PANEL HEADER -->
+                <div class="activity-panel-header">
+
+                    <div>
+
+                        <span class="activity-section-label">
+                            ACTIVITY MANAGEMENT
+                        </span>
+
+                        <h2>
+                            Daftar Riwayat Aktivitas
+                        </h2>
+
+                        <p>
+                            Telusuri catatan aktivitas yang tersimpan.
+                        </p>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        id="refreshActivity"
+                        class="activity-refresh-button"
+                    >
+                        <i data-lucide="refresh-cw"></i>
+                        Perbarui
+                    </button>
+
+                </div>
+
+
+                <!-- =================================
+                     FILTER SECTION
+                ================================== -->
+
+                <div class="activity-filters">
+
+                    <!-- SEARCH -->
+                    <div class="activity-search">
+
+                        <i data-lucide="search"></i>
+
+                        <input
+                            type="text"
+                            id="activitySearch"
+                            placeholder="Cari aktivitas atau nama data..."
+                            aria-label="Cari riwayat aktivitas"
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+
+                    <!-- CATEGORY -->
+                    <select
+                        id="activityCategory"
+                        aria-label="Filter kategori aktivitas"
+                    >
+
+                        <option value="all">
+                            Semua Kategori
+                        </option>
+
+                        <option value="alternatif">
+                            Data Alternatif
+                        </option>
+
+                        <option value="kriteria">
+                            Data Kriteria
+                        </option>
+
+                        <option value="penilaian">
+                            Data Penilaian
+                        </option>
+
+                        <option value="saw">
+                            Perhitungan SAW
+                        </option>
+
+                        <option value="sistem">
+                            Aktivitas Sistem
+                        </option>
+
+                    </select>
+
+
+                    <!-- ACTION -->
+                    <select
+                        id="activityAction"
+                        aria-label="Filter tindakan aktivitas"
+                    >
+
+                        <option value="all">
+                            Semua Tindakan
+                        </option>
+
+                        <option value="create">
+                            Penambahan
+                        </option>
+
+                        <option value="update">
+                            Perubahan
+                        </option>
+
+                        <option value="delete">
+                            Penghapusan
+                        </option>
+
+                        <option value="calculate">
+                            Perhitungan
+                        </option>
+
+                        <option value="login">
+                            Login
+                        </option>
+
+                    </select>
+
+
+                    <!-- PERIOD -->
+                    <select
+                        id="activityPeriod"
+                        aria-label="Filter periode aktivitas"
+                    >
+
+                        <option value="all">
+                            Semua Waktu
+                        </option>
+
+                        <option value="today">
+                            Hari Ini
+                        </option>
+
+                        <option value="week">
+                            7 Hari Terakhir
+                        </option>
+
+                        <option value="month">
+                            30 Hari Terakhir
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- =================================
+                     TIMELINE HEADING
+                ================================== -->
+
+                <div class="activity-timeline-heading">
+
+                    <h3>
+                        Linimasa Aktivitas
+                    </h3>
+
+                    <span id="activityResultCount">
+                        0 aktivitas
+                    </span>
+
+                </div>
+
+
+                <!-- =================================
+                     TIMELINE CONTENT
+                ================================== -->
+
+                <div
+                    id="activityTimeline"
+                    class="activity-timeline"
+                    aria-live="polite"
+                >
+
+                    <div class="activity-empty">
+
+                        <i data-lucide="history"></i>
+
+                        <h3>
+                            Belum Ada Aktivitas
+                        </h3>
+
+                        <p>
+                            Aktivitas sistem akan muncul di sini
+                            setelah mekanisme pencatatan diaktifkan.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================
+                     PAGINATION
+                ================================== -->
+
+                <div class="activity-pagination">
+
+                    <span id="activityPaginationInfo">
+                        Menampilkan 0 aktivitas
+                    </span>
+
+                    <div>
+
+                        <button
+                            type="button"
+                            id="activityPrev"
+                            disabled
+                            aria-label="Halaman sebelumnya"
+                        >
+                            <i data-lucide="chevron-left"></i>
+                        </button>
+
+                        <span id="activityPageNumber">
+                            1
+                        </span>
+
+                        <button
+                            type="button"
+                            id="activityNext"
+                            disabled
+                            aria-label="Halaman berikutnya"
+                        >
+                            <i data-lucide="chevron-right"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 SECURITY INFORMATION
+            ================================== -->
+
+            <section class="activity-security">
+
+                <div class="activity-security-icon">
+                    <i data-lucide="shield-check"></i>
+                </div>
+
+                <div>
+
+                    <h3>
+                        Informasi Keamanan dan Audit
+                    </h3>
+
+                    <p>
+                        Catatan pada versi lokal ini disimpan melalui
+                        browser. Catatan tersebut belum menjadi audit log
+                        yang tahan manipulasi. Pada tahap integrasi
+                        Supabase, pencatatan akan dipindahkan ke database
+                        dengan pembatasan akses yang sesuai.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 FOOTER
+            ================================== -->
+
+            <footer class="main-footer">
+
+                <span>
+                    © 2026 BANSOS SMART. All rights reserved.
+                </span>
+
+                <span>
+                    Decision Support System v1.0
+                </span>
+
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- =========================================
+     SIDEBAR OVERLAY
+========================================== -->
+
+<div
+    class="sidebar-overlay"
+    id="sidebarOverlay"
+></div>
+
+
+<!-- =========================================
+     TOAST NOTIFICATION
+========================================== -->
+
+<div
+    class="toast"
+    id="toast"
+    role="status"
+    aria-live="polite"
+>
+
+    <i data-lucide="check-circle"></i>
+
+    <span id="toastMessage"></span>
+
+</div>
+
+
+<!-- =========================================
+     JAVASCRIPT
+========================================== -->
+
+<script src="../assets/js/audit.js"></script>
+<script src="../assets/js/riwayat.js"></script>
+
+</body>
+</html>
