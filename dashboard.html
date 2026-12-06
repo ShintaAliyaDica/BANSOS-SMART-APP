@@ -3,853 +3,347 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="BANSOS SMART - Sistem Pendukung Keputusan Bantuan Sosial">
-
-    <title>Dashboard | BANSOS SMART</title>
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- CSS -->
-    <link rel="stylesheet" href="assets/css/dashboard.css">
-
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-
-    <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <title>Persetujuan Akun | BANSOS SMART</title>
+    <link rel="stylesheet" href="assets/css/admin-approval.css">
 </head>
-
 <body>
 
-<div class="app-container">
+<div class="admin-layout">
 
-    <!-- SIDEBAR -->
-    <aside class="sidebar" id="sidebar">
-
+    <aside class="sidebar">
         <div class="brand">
-            <div class="brand-icon">
-                <i data-lucide="landmark"></i>
-            </div>
-
-            <div class="brand-text">
-                <h2>BANSOS<span>SMART</span></h2>
-                <p>Decision Support System</p>
-            </div>
-
-            <button class="sidebar-close" id="closeSidebar" type="button">
-                <i data-lucide="x"></i>
-            </button>
+            <div class="brand-icon">B</div>
+            <span>BANSOS <strong>SMART</strong></span>
         </div>
 
-        <div class="sidebar-label">MENU UTAMA</div>
+        <div class="admin-profile">
+            <div class="profile-icon">A</div>
+            <div>
+                <strong>Admin Utama</strong>
+                <small>Administrator Sistem</small>
+            </div>
+        </div>
 
-        <nav class="navigation">
-
-            <a href="dashboard.html" class="nav-link active">
-                <i data-lucide="layout-dashboard"></i>
-                <span>Dashboard</span>
+        <nav class="admin-navigation">
+            <a href="admin-approval.html" class="active">
+                <span class="nav-icon">▦</span>
+                <strong>Persetujuan Akun</strong>
             </a>
 
-            <a href="pages/alternatif.html" class="nav-link">
-                <i data-lucide="users"></i>
-                <span>Data Alternatif</span>
-                <span class="nav-badge">Data</span>
+            <a href="dashboard.html" class="dashboard-link">
+                <span class="nav-icon">▣</span>
+                <strong>Dashboard</strong>
             </a>
-
-            <a href="pages/kriteria.html" class="nav-link">
-                <i data-lucide="list-checks"></i>
-                <span>Data Kriteria</span>
-            </a>
-
-            <a href="pages/penilaian.html" class="nav-link">
-                <i data-lucide="clipboard-list"></i>
-                <span>Data Penilaian</span>
-            </a>
-
-            <div class="sidebar-label">PROSES SPK</div>
-
-            <a href="pages/perhitungan.html" class="nav-link">
-                <i data-lucide="calculator"></i>
-                <span>Perhitungan SAW</span>
-            </a>
-
-            <a href="pages/hasil.html" class="nav-link">
-                <i data-lucide="trophy"></i>
-                <span>Hasil Perankingan</span>
-            </a>
-
-            <div class="sidebar-label">MANAJEMEN</div>
-
-            <a href="pages/laporan.html" class="nav-link">
-                <i data-lucide="file-chart-column"></i>
-                <span>Laporan</span>
-            </a>
-
-            <a href="pages/riwayat.html" class="nav-link" id="activityLink">
-                <i data-lucide="history"></i>
-                <span>Riwayat Aktivitas</span>
-            </a>
-
-            <a href="#" class="nav-link" id="settingsLink">
-                <i data-lucide="settings"></i>
-                <span>Pengaturan</span>
-            </a>
-
         </nav>
 
-        <div class="sidebar-bottom">
-
-            <div class="help-card">
-                <div class="help-icon">
-                    <i data-lucide="headset"></i>
-                </div>
-
-                <h4>Butuh Bantuan?</h4>
-                <p>Pelajari cara menggunakan sistem BANSOS SMART.</p>
-
-                <button id="helpButton" type="button">
-                    Pusat Bantuan
-                    <i data-lucide="arrow-up-right"></i>
-                </button>
-            </div>
-
-            <div class="sidebar-footer">
-                <span class="online-dot"></span>
-                Sistem Administrasi
-                <span class="version">v1.0</span>
-            </div>
-
-        </div>
-
+        <button class="logout-button" id="logoutButton" type="button">
+            Keluar dari Sistem
+        </button>
     </aside>
 
-
-    <!-- MAIN CONTENT -->
     <main class="main-content">
 
-        <!-- HEADER -->
         <header class="topbar">
-
-            <div class="header-left">
-
-                <button class="icon-button mobile-menu" id="menuToggle" type="button">
-                    <i data-lucide="menu"></i>
-                </button>
-
-                <div>
-                    <div class="breadcrumb">
-                        Aplikasi <i data-lucide="chevron-right"></i> Dashboard
-                    </div>
-
-                    <h1>Dashboard Overview</h1>
-
-                    <p class="header-subtitle">
-                        Pantau dan kelola prioritas penerima bantuan sosial.
-                    </p>
-                </div>
-
+            <div>
+                <span class="breadcrumb">ADMINISTRATOR / AKUN</span>
+                <h1>Persetujuan Akun Petugas</h1>
+                <p>Kelola permohonan pendaftaran petugas BANSOS SMART.</p>
             </div>
 
-            <div class="header-right">
-
-                <div class="header-date">
-                    <i data-lucide="calendar-days"></i>
-                    <span id="currentDate">Memuat tanggal...</span>
-                </div>
-
-                <button class="icon-button notification-button"
-                        id="notificationButton"
-                        type="button"
-                        aria-label="Notifikasi">
-                    <i data-lucide="bell"></i>
-                    <span class="notification-dot"></span>
-                </button>
-
-                <div class="profile">
-                    <div class="avatar">P</div>
-
-                    <div class="profile-info">
-                        <strong>Pengguna</strong>
-                        <span>Pengguna Sistem</span>
-                    </div>
-
-                    <i data-lucide="chevron-down" class="profile-arrow"></i>
-                </div>
-
-            </div>
-
+            <div class="admin-label">ADMIN UTAMA</div>
         </header>
 
+        <section class="summary-card">
+            <div>
+                <span>Total Permohonan Menunggu</span>
+                <h2 id="pendingCount">0</h2>
+                <small>Memerlukan pemeriksaan admin</small>
+            </div>
+            <div class="summary-icon">⌛</div>
+        </section>
 
-        <!-- PAGE CONTENT -->
-        <section class="page-content">
+        <section class="table-section">
 
-            <!-- WELCOME -->
-            <section class="welcome-section">
-
-                <div class="welcome-content">
-
-                    <span class="welcome-tag">
-                        <i data-lucide="sparkles"></i>
-                        PUSAT INFORMASI BANSOS
-                    </span>
-
-                    <h2>Selamat Datang di <span>BANSOS SMART</span></h2>
-
-                    <p>
-                        Kelola data calon penerima, lakukan analisis menggunakan
-                        metode SAW, dan pantau hasil prioritas bantuan sosial
-                        dalam satu sistem terintegrasi.
-                    </p>
-
-                    <div class="welcome-actions">
-
-                        <a href="pages/alternatif.html" class="primary-button">
-                            <i data-lucide="plus"></i>
-                            Kelola Data Penerima
-                        </a>
-
-                        <a href="pages/perhitungan.html" class="secondary-button">
-                            <i data-lucide="calculator"></i>
-                            Proses Perhitungan
-                        </a>
-
-                    </div>
-
+            <div class="section-heading">
+                <div>
+                    <h2>Daftar Pendaftar</h2>
+                    <p>Periksa informasi petugas sebelum memberikan akses.</p>
                 </div>
 
-                <div class="welcome-decoration">
-
-                    <div class="decoration-circle circle-one"></div>
-                    <div class="decoration-circle circle-two"></div>
-
-                    <div class="decoration-icon">
-                        <i data-lucide="hand-heart"></i>
-                    </div>
-
-                    <div class="decoration-caption">
-                        <strong>Transparan & Terukur</strong>
-                        <span>Data-driven decision support</span>
-                    </div>
-
-                </div>
-
-            </section>
-
-
-            <!-- STATISTICS -->
-            <section class="section-block">
-
-                <div class="section-heading">
-
-                    <div>
-                        <h3>Ringkasan Sistem</h3>
-                        <p>Informasi utama pengelolaan bantuan sosial.</p>
-                    </div>
-
-                    <span class="live-status">
-                        <span></span> Data Sistem
-                    </span>
-
-                </div>
-
-                <div class="stats-grid">
-
-                    <article class="stat-card">
-
-                        <div class="stat-top">
-                            <div class="stat-icon blue">
-                                <i data-lucide="users"></i>
-                            </div>
-
-                            <span class="stat-trend positive">
-                                <i data-lucide="trending-up"></i> Total
-                            </span>
-                        </div>
-
-                        <p class="stat-label">Total Calon Penerima</p>
-                        <h2 class="counter" id="totalAlternatif">0</h2>
-
-                        <div class="stat-bottom">
-                            <span>Seluruh data alternatif</span>
-                            <i data-lucide="arrow-up-right"></i>
-                        </div>
-
-                    </article>
-
-
-                    <article class="stat-card">
-
-                        <div class="stat-top">
-                            <div class="stat-icon green">
-                                <i data-lucide="user-check"></i>
-                            </div>
-
-                            <span class="stat-trend positive">Prioritas</span>
-                        </div>
-
-                        <p class="stat-label">Prioritas Penerima</p>
-                        <h2 class="counter" id="totalPrioritas">0</h2>
-
-                        <div class="stat-bottom">
-                            <span>Contoh hasil seleksi</span>
-                            <i data-lucide="arrow-up-right"></i>
-                        </div>
-
-                    </article>
-
-
-                    <article class="stat-card">
-
-                        <div class="stat-top">
-                            <div class="stat-icon orange">
-                                <i data-lucide="clipboard-list"></i>
-                            </div>
-
-                            <span class="stat-trend neutral">Kriteria</span>
-                        </div>
-
-                        <p class="stat-label">Total Kriteria</p>
-                        <h2 class="counter" id="totalKriteria">0</h2>
-
-                        <div class="stat-bottom">
-                            <span>Parameter penilaian</span>
-                            <i data-lucide="arrow-up-right"></i>
-                        </div>
-
-                    </article>
-
-
-                    <article class="stat-card">
-
-                        <div class="stat-top">
-                            <div class="stat-icon purple">
-                                <i data-lucide="calculator"></i>
-                            </div>
-
-                            <span class="stat-trend positive">SAW</span>
-                        </div>
-
-                        <p class="stat-label">Proses Perhitungan</p>
-                        <h2 class="counter" id="totalPerhitungan">0</h2>
-
-                        <div class="stat-bottom">
-                            <span>Contoh riwayat proses</span>
-                            <i data-lucide="arrow-up-right"></i>
-                        </div>
-
-                    </article>
-
-                </div>
-
-            </section>
-
-
-            <!-- CHARTS -->
-            <section class="charts-grid">
-
-                <article class="panel chart-panel">
-
-                    <div class="panel-header">
-
-                        <div>
-                            <h3>Distribusi Calon Penerima</h3>
-                            <p>Contoh sebaran berdasarkan wilayah.</p>
-                        </div>
-
-                        <button class="more-button"
-                                id="distributionInfo"
-                                type="button">
-                            <i data-lucide="ellipsis"></i>
-                        </button>
-
-                    </div>
-
-                    <div class="chart-container">
-                        <canvas id="distributionChart"></canvas>
-                    </div>
-
-                </article>
-
-
-                <article class="panel chart-panel">
-
-                    <div class="panel-header">
-
-                        <div>
-                            <h3>Komposisi Prioritas</h3>
-                            <p>Contoh kategori hasil penilaian.</p>
-                        </div>
-
-                        <span class="chart-label">Data Demo</span>
-
-                    </div>
-
-                    <div class="chart-container doughnut-container">
-                        <canvas id="priorityChart"></canvas>
-                    </div>
-
-                </article>
-
-            </section>
-
-
-            <!-- TABLE -->
-            <section class="panel table-panel">
-
-                <div class="panel-header table-heading">
-
-                    <div>
-                        <h3>Calon Penerima Terbaru</h3>
-                        <p>Contoh data alternatif untuk pratinjau dashboard.</p>
-                    </div>
-
-                    <a href="pages/alternatif.html" class="text-link">
-                        Lihat Semua
-                        <i data-lucide="arrow-right"></i>
-                    </a>
-
-                </div>
-
-                <div class="table-responsive">
-
-                    <table>
-
-                        <thead>
-                            <tr>
-                                <th>Nama Calon Penerima</th>
-                                <th>Wilayah</th>
-                                <th>Penghasilan</th>
-                                <th>Tanggungan</th>
-                                <th>Status Data</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-
-                            <tr>
-                                <td>
-                                    <div class="person-cell">
-                                        <div class="person-avatar avatar-blue">AR</div>
-                                        <div>
-                                            <strong>Ahmad Rahman</strong>
-                                            <span>ALT-001</span>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>Medan Tembung</td>
-                                <td>Rp1.200.000</td>
-                                <td>4 Orang</td>
-                                <td><span class="status-badge verified">Terverifikasi</span></td>
-                            </tr>
-
-                            <tr>
-                                <td>
-                                    <div class="person-cell">
-                                        <div class="person-avatar avatar-green">SN</div>
-                                        <div>
-                                            <strong>Siti Nurhaliza</strong>
-                                            <span>ALT-002</span>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>Medan Denai</td>
-                                <td>Rp900.000</td>
-                                <td>3 Orang</td>
-                                <td><span class="status-badge pending">Menunggu</span></td>
-                            </tr>
-
-                            <tr>
-                                <td>
-                                    <div class="person-cell">
-                                        <div class="person-avatar avatar-orange">MR</div>
-                                        <div>
-                                            <strong>Muslimin Rambe</strong>
-                                            <span>ALT-003</span>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>Medan Area</td>
-                                <td>Rp1.500.000</td>
-                                <td>5 Orang</td>
-                                <td><span class="status-badge verified">Terverifikasi</span></td>
-                            </tr>
-
-                            <tr>
-                                <td>
-                                    <div class="person-cell">
-                                        <div class="person-avatar avatar-purple">DW</div>
-                                        <div>
-                                            <strong>Dewi Wulandari</strong>
-                                            <span>ALT-004</span>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>Medan Amplas</td>
-                                <td>Rp1.000.000</td>
-                                <td>2 Orang</td>
-                                <td><span class="status-badge pending">Menunggu</span></td>
-                            </tr>
-
-                        </tbody>
-
-                    </table>
-
-                </div>
-
-            </section>
-
-
-            <!-- FOOTER -->
-            <footer class="main-footer">
-                <span>© 2026 BANSOS SMART. All rights reserved.</span>
-                <span>Decision Support System <strong>v1.0</strong></span>
-            </footer>
+                <button id="refreshButton" class="refresh-button" type="button">
+                    Muat Ulang
+                </button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>NO.</th>
+                            <th>NAMA PETUGAS</th>
+                            <th>EMAIL</th>
+                            <th>TANGGAL DAFTAR</th>
+                            <th>STATUS</th>
+                            <th>TINDAKAN</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="pendingTableBody">
+                        <tr>
+                            <td colspan="6" class="empty-state">
+                                Memuat data pendaftar...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
 
         </section>
 
     </main>
-
 </div>
-
-
-<!-- MOBILE OVERLAY -->
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
-
-
-<!-- MODAL PENGATURAN ADMINISTRATOR -->
-<div class="modal-overlay" id="settingsModal" aria-hidden="true">
-
-    <div class="modal-card">
-
-        <div class="modal-header">
-
-            <div>
-                <h2>Pengaturan Administrator</h2>
-                <p>Kelola informasi akun administrator BANSOS SMART.</p>
-            </div>
-
-            <button
-                type="button"
-                class="modal-close"
-                data-close-modal="settingsModal"
-                aria-label="Tutup">
-                &times;
-            </button>
-
-        </div>
-
-        <form id="settingsForm">
-
-            <div class="modal-body">
-
-                <div class="form-group">
-                    <label for="adminName">Nama Administrator</label>
-                    <input
-                        type="text"
-                        id="adminName"
-                        name="adminName"
-                        placeholder="Masukkan nama administrator"
-                        required>
-                </div>
-
-                <div class="form-group">
-                    <label for="adminRole">Hak Akses</label>
-                    <input
-                        type="text"
-                        id="adminRole"
-                        value="Pengguna Sistem"
-                        readonly>
-                </div>
-
-                <div class="form-group">
-                    <label for="appName">Nama Aplikasi</label>
-                    <input
-                        type="text"
-                        id="appName"
-                        value="BANSOS SMART"
-                        readonly>
-                </div>
-
-                <div class="form-group">
-                    <label for="appVersion">Versi Aplikasi</label>
-                    <input
-                        type="text"
-                        id="appVersion"
-                        value="1.0"
-                        readonly>
-                </div>
-
-            </div>
-
-            <div class="modal-footer">
-
-                <button
-                    type="button"
-                    class="modal-secondary"
-                    data-close-modal="settingsModal">
-                    Batal
-                </button>
-
-                <button type="submit" class="modal-primary">
-                    <i data-lucide="save"></i>
-                    Simpan Pengaturan
-                </button>
-
-            </div>
-
-        </form>
-
-    </div>
-
-</div>
-
-
-<!-- MODAL PUSAT BANTUAN -->
-<div class="modal-overlay" id="helpModal" aria-hidden="true">
-
-    <div class="modal-card help-modal-card">
-
-        <div class="modal-header">
-
-            <div>
-                <h2>Pusat Bantuan</h2>
-                <p>Panduan penggunaan sistem BANSOS SMART.</p>
-            </div>
-
-            <button
-                type="button"
-                class="modal-close"
-                data-close-modal="helpModal"
-                aria-label="Tutup">
-                &times;
-            </button>
-
-        </div>
-
-        <div class="modal-body">
-
-            <div class="help-item">
-                <div class="help-item-icon">
-                    <i data-lucide="users"></i>
-                </div>
-                <div>
-                    <h3>1. Data Alternatif</h3>
-                    <p>
-                        Digunakan untuk menambahkan, mengubah,
-                        dan mengelola data calon penerima bantuan sosial.
-                    </p>
-                    <a href="pages/alternatif.html">Buka Data Alternatif</a>
-                </div>
-            </div>
-
-            <div class="help-item">
-                <div class="help-item-icon">
-                    <i data-lucide="list-checks"></i>
-                </div>
-                <div>
-                    <h3>2. Data Kriteria</h3>
-                    <p>
-                        Digunakan untuk mengatur kriteria penilaian,
-                        jenis kriteria, dan bobot setiap kriteria.
-                    </p>
-                    <a href="pages/kriteria.html">Buka Data Kriteria</a>
-                </div>
-            </div>
-
-            <div class="help-item">
-                <div class="help-item-icon">
-                    <i data-lucide="clipboard-list"></i>
-                </div>
-                <div>
-                    <h3>3. Data Penilaian</h3>
-                    <p>
-                        Digunakan untuk memasukkan nilai setiap
-                        alternatif berdasarkan kriteria yang tersedia.
-                    </p>
-                    <a href="pages/penilaian.html">Buka Data Penilaian</a>
-                </div>
-            </div>
-
-            <div class="help-item">
-                <div class="help-item-icon">
-                    <i data-lucide="calculator"></i>
-                </div>
-                <div>
-                    <h3>4. Perhitungan SAW</h3>
-                    <p>
-                        Digunakan untuk melakukan normalisasi
-                        dan perhitungan menggunakan metode Simple Additive Weighting.
-                    </p>
-                    <a href="pages/perhitungan.html">Buka Perhitungan SAW</a>
-                </div>
-            </div>
-
-            <div class="help-item">
-                <div class="help-item-icon">
-                    <i data-lucide="trophy"></i>
-                </div>
-                <div>
-                    <h3>5. Hasil Perankingan</h3>
-                    <p>
-                        Menampilkan hasil perhitungan dan urutan
-                        prioritas calon penerima bantuan sosial.
-                    </p>
-                    <a href="pages/hasil.html">Buka Hasil Perankingan</a>
-                </div>
-            </div>
-
-            <div class="help-item">
-                <div class="help-item-icon">
-                    <i data-lucide="file-chart-column"></i>
-                </div>
-                <div>
-                    <h3>6. Laporan</h3>
-                    <p>
-                        Digunakan untuk melihat dan mengelola
-                        laporan hasil pengolahan data sistem.
-                    </p>
-                    <a href="pages/laporan.html">Buka Laporan</a>
-                </div>
-            </div>
-
-            <div class="help-item">
-                <div class="help-item-icon">
-                    <i data-lucide="history"></i>
-                </div>
-                <div>
-                    <h3>7. Riwayat Aktivitas</h3>
-                    <p>
-                        Menampilkan catatan aktivitas yang
-                        dilakukan dalam sistem.
-                    </p>
-                    <a href="pages/riwayat.html">Buka Riwayat Aktivitas</a>
-                </div>
-            </div>
-
-        </div>
-
-        <div class="modal-footer">
-            <button
-                type="button"
-                class="modal-secondary"
-                data-close-modal="helpModal">
-                Tutup
-            </button>
-        </div>
-
-    </div>
-
-</div>
-
-
-<!-- TOAST NOTIFICATION -->
-<div class="toast" id="toast">
-    <i data-lucide="info"></i>
-    <span id="toastMessage">Informasi</span>
-</div>
-
-
-<!-- ========================================
-     SUPABASE DAN AUTENTIKASI
-     Tanpa pemeriksaan tabel profiles,
-     role, maupun status akun.
-========================================= -->
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 
 <script>
-(function () {
+document.addEventListener("DOMContentLoaded", function () {
 
-    async function initializeDashboard() {
+    const tableBody = document.getElementById("pendingTableBody");
+    const pendingCount = document.getElementById("pendingCount");
+    const refreshButton = document.getElementById("refreshButton");
+    const logoutButton = document.getElementById("logoutButton");
 
-        // Pastikan konfigurasi Supabase tersedia.
-        if (!window.supabaseClient) {
-            console.error("Supabase client belum tersedia.");
-            return;
-        }
+    if (!window.supabaseClient) {
+        showError("Supabase belum terhubung. Periksa config.js.");
+        return;
+    }
 
-        // Cek sesi login Supabase saja.
-        const { data, error } =
-            await window.supabaseClient.auth.getSession();
+    const client = window.supabaseClient;
 
-        if (error) {
-            console.error("Gagal memeriksa sesi:", error.message);
-            window.location.replace("login.html");
-            return;
-        }
+    let isProcessing = false;
 
-        // Jika tidak ada sesi, arahkan ke halaman login.
-        if (!data.session) {
-            window.location.replace("login.html");
-            return;
-        }
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, function (character) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            }[character];
+        });
+    }
 
-        const user = data.session.user;
+    function showError(message) {
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="6" class="empty-state">
+                    ${escapeHTML(message)}
+                </td>
+            </tr>
+        `;
+    }
 
-        // Ambil nama dari metadata Auth atau email.
-        const displayName =
-            user.user_metadata?.full_name ||
-            user.user_metadata?.name ||
-            user.email?.split("@")[0] ||
-            "Pengguna";
+    // MEMUAT DATA PENDAFTAR
+    async function renderApplicants() {
 
-        const profileName =
-            document.querySelector(".profile-info strong");
+        if (isProcessing) return;
 
-        const profileRole =
-            document.querySelector(".profile-info span");
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="6" class="empty-state">
+                    Memuat data pendaftar...
+                </td>
+            </tr>
+        `;
 
-        const avatar =
-            document.querySelector(".avatar");
+        refreshButton.disabled = true;
 
-        if (profileName) {
-            profileName.textContent = displayName;
-        }
+        try {
+            const { data: applicants, error } = await client
+                .from("profiles")
+                .select("id, full_name, email, created_at, status")
+                .eq("role", "petugas")
+                .eq("status", "pending")
+                .order("created_at", { ascending: false });
 
-        if (profileRole) {
-            profileRole.textContent = "Pengguna Sistem";
-        }
+            if (error) throw error;
 
-        if (avatar) {
-            avatar.textContent =
-                displayName.charAt(0).toUpperCase();
-        }
+            const users = applicants || [];
 
-        // Isi nama pada pengaturan.
-        const adminNameInput =
-            document.getElementById("adminName");
+            pendingCount.textContent = users.length;
 
-        if (adminNameInput) {
-            adminNameInput.value = displayName;
+            if (users.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="empty-state">
+                            Belum ada pendaftaran yang menunggu persetujuan.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tableBody.innerHTML = users.map(function (user, index) {
+
+                const registrationDate = user.created_at
+                    ? new Date(user.created_at).toLocaleDateString("id-ID", {
+                        day: "2-digit",
+                        month: "long",
+                        year: "numeric"
+                    })
+                    : "-";
+
+                return `
+                    <tr>
+                        <td>${index + 1}</td>
+
+                        <td>
+                            <strong>${escapeHTML(user.full_name || "-")}</strong>
+                        </td>
+
+                        <td>${escapeHTML(user.email || "-")}</td>
+
+                        <td>${escapeHTML(registrationDate)}</td>
+
+                        <td>
+                            <span class="status-pending">Menunggu</span>
+                        </td>
+
+                        <td>
+                            <div class="action-buttons">
+                                <button
+                                    type="button"
+                                    class="approve-button"
+                                    data-action="approve"
+                                    data-id="${escapeHTML(user.id)}">
+                                    Setujui
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="reject-button"
+                                    data-action="reject"
+                                    data-id="${escapeHTML(user.id)}">
+                                    Tolak
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+
+        } catch (error) {
+            console.error("Gagal mengambil data pendaftar:", error);
+
+            pendingCount.textContent = "0";
+
+            showError(
+                "Gagal mengambil data: " + error.message
+            );
+
+        } finally {
+            refreshButton.disabled = false;
         }
     }
 
-    // Jalankan setelah dokumen selesai dimuat.
-    if (document.readyState === "loading") {
-        document.addEventListener(
-            "DOMContentLoaded",
-            initializeDashboard
+    // PERSETUJUAN DAN PENOLAKAN
+    tableBody.addEventListener("click", async function (event) {
+
+        const button = event.target.closest("button[data-action]");
+
+        if (!button || isProcessing) return;
+
+        const userId = button.dataset.id;
+        const action = button.dataset.action;
+
+        if (!userId) {
+            alert("ID pengguna tidak ditemukan.");
+            return;
+        }
+
+        const approved = action === "approve";
+
+        const confirmation = confirm(
+            approved
+                ? "Apakah kamu yakin ingin menyetujui pendaftar ini?"
+                : "Apakah kamu yakin ingin menolak pendaftar ini?"
         );
-    } else {
-        initializeDashboard();
-    }
 
-})();
+        if (!confirmation) return;
+
+        isProcessing = true;
+        button.disabled = true;
+
+        try {
+            const functionName = approved
+                ? "approve_user"
+                : "reject_user";
+
+            const { error } = await client.rpc(functionName, {
+                target_user_id: userId
+            });
+
+            if (error) throw error;
+
+            alert(
+                approved
+                    ? "Pendaftaran petugas berhasil disetujui."
+                    : "Pendaftaran petugas berhasil ditolak."
+            );
+
+            await renderApplicants();
+
+        } catch (error) {
+            console.error("Gagal memproses akun:", error);
+
+            alert(
+                "Gagal memproses akun: " + error.message
+            );
+
+            button.disabled = false;
+
+        } finally {
+            isProcessing = false;
+        }
+    });
+
+    // MUAT ULANG
+    refreshButton.addEventListener("click", function () {
+        renderApplicants();
+    });
+
+    // LOGOUT
+    logoutButton.addEventListener("click", async function () {
+
+        if (!confirm("Apakah kamu yakin ingin keluar dari sistem?")) {
+            return;
+        }
+
+        logoutButton.disabled = true;
+
+        try {
+            const { error } = await client.auth.signOut();
+
+            if (error) throw error;
+
+            window.location.replace("login.html");
+
+        } catch (error) {
+            console.error("Logout gagal:", error);
+
+            alert("Gagal keluar: " + error.message);
+
+            logoutButton.disabled = false;
+        }
+    });
+
+    // TAMPILKAN DAFTAR PENDAFTAR
+    renderApplicants();
+
+});
 </script>
-
-
-<!-- ========================================
-     SCRIPT APLIKASI
-========================================= -->
-
-<script src="assets/js/audit.js"></script>
-<script src="assets/js/app.js"></script>
-<script src="assets/js/global.js"></script>
 
 </body>
 </html>
