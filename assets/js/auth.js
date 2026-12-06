@@ -5,6 +5,15 @@
    Status: pending, approved, rejected
 ===================================================== */
 
+// Mengambil Supabase Client dari config.js
+const supabaseClient = window.supabaseClient;
+
+if (!supabaseClient) {
+    throw new Error(
+        "Supabase Client belum tersedia. Periksa config.js."
+    );
+}
+
 const Auth = (() => {
 
     const ADMIN_EMAIL = "admin@bansossmart.local";
@@ -40,6 +49,7 @@ const Auth = (() => {
 
         if (error) {
             console.error("Gagal mengambil profil:", error);
+
             return {
                 success: false,
                 message: "Profil akun tidak ditemukan atau tidak dapat diakses."
@@ -244,8 +254,10 @@ const Auth = (() => {
 
     async function getCurrentUser() {
 
-        const { data: { user }, error } =
-            await supabaseClient.auth.getUser();
+        const {
+            data: { user },
+            error
+        } = await supabaseClient.auth.getUser();
 
         if (error || !user) {
             return null;
@@ -258,8 +270,10 @@ const Auth = (() => {
 
     async function requireLogin() {
 
-        const { data: { user }, error } =
-            await supabaseClient.auth.getUser();
+        const {
+            data: { user },
+            error
+        } = await supabaseClient.auth.getUser();
 
         if (error || !user) {
             window.location.href = "login.html";
@@ -282,8 +296,10 @@ const Auth = (() => {
 
     async function requireAdmin() {
 
-        const { data: { user }, error } =
-            await supabaseClient.auth.getUser();
+        const {
+            data: { user },
+            error
+        } = await supabaseClient.auth.getUser();
 
         if (error || !user) {
             window.location.href = "login.html";
@@ -298,7 +314,9 @@ const Auth = (() => {
             result.profile.status !== "approved"
         ) {
             alert("Akses ditolak. Halaman ini khusus Admin Utama.");
+
             await supabaseClient.auth.signOut();
+
             window.location.href = "login.html";
             return false;
         }
@@ -496,7 +514,19 @@ document.addEventListener("DOMContentLoaded", function () {
                 buttonText.textContent = "Memproses login...";
             }
 
-            const result = await Auth.login(email, password);
+            let result;
+
+            try {
+                result = await Auth.login(email, password);
+            } catch (error) {
+                console.error("Kesalahan proses login:", error);
+
+                result = {
+                    success: false,
+                    message: error?.message ||
+                        "Terjadi kesalahan saat memproses login."
+                };
+            }
 
             if (!result.success) {
 
@@ -505,7 +535,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 if (button) button.disabled = false;
 
                 if (buttonText) {
-                    buttonText.textContent = "Masuk";
+                    buttonText.textContent = "Masuk ke Dashboard";
                 }
 
                 return;
