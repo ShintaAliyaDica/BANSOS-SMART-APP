@@ -1,17 +1,13 @@
-
 /* =====================================================
    BANSOS SMART
    AUTHENTICATION SYSTEM - SUPABASE
-   Status: pending, approved, rejected
-===================================================== */
+   Login tanpa pemeriksaan profiles, role, dan status
+===================================================== /
 
-// Mengambil Supabase Client dari config.js
 const supabaseClient = window.supabaseClient;
 
 if (!supabaseClient) {
-    throw new Error(
-        "Supabase Client belum tersedia. Periksa config.js."
-    );
+    throw new Error("Supabase Client belum tersedia. Periksa config.js.");
 }
 
 const Auth = (() => {
@@ -33,41 +29,47 @@ const Auth = (() => {
             return "Email belum dikonfirmasi. Periksa kotak masuk email kamu.";
         }
 
-        if (message.toLowerCase().includes("user already registered")) {
-            return "Email sudah terdaftar.";
-        }
-
         return message;
     }
 
-    async function getProfile(userId) {
-        const { data, error } = await supabaseClient
-            .from("profiles")
-            .select("id, full_name, email, role, status, created_at")
-            .eq("id", userId)
-            .single();
+    async function login(emailInput, password) {
+        const email = normalizeEmail(emailInput);
 
-        if (error) {
-            console.error("Gagal mengambil profil:", error);
-
+        if (!email || !password) {
             return {
                 success: false,
-                message: "Profil akun tidak ditemukan atau tidak dapat diakses."
+                message: "Email dan password wajib diisi."
+            };
+        }
+
+        const { data, error } = await supabaseClient.auth.signInWithPassword({
+            email,
+            password
+        });
+
+        if (error) {
+            return {
+                success: false,
+                message: getErrorMessage(error)
+            };
+        }
+
+        if (!data.user) {
+            return {
+                success: false,
+                message: "Data akun tidak ditemukan."
             };
         }
 
         return {
             success: true,
-            profile: data
+            role: email === ADMIN_EMAIL ? "admin" : "petugas",
+            user: data.user,
+            message: "Login berhasil."
         };
     }
 
-    /* =================================================
-       REGISTER PETUGAS
-    ================================================= */
-
     async function register(data) {
-
         const name = String(data.name || "").trim();
         const email = normalizeEmail(data.email);
         const password = data.password || "";
@@ -102,8 +104,8 @@ const Auth = (() => {
         }
 
         const { data: result, error } = await supabaseClient.auth.signUp({
-            email: email,
-            password: password,
+            email,
+            password,
             options: {
                 data: {
                     full_name: name
@@ -118,176 +120,35 @@ const Auth = (() => {
             };
         }
 
-        /*
-          Profil petugas dibuat otomatis oleh trigger
-          on_auth_user_created di Supabase.
-
-          Role: petugas
-          Status: pending
-        */
-
         if (result.session) {
             await supabaseClient.auth.signOut();
         }
 
         return {
             success: true,
-            message: "Pendaftaran berhasil. Akun kamu menunggu persetujuan Admin Utama."
+            message: "Pendaftaran berhasil. Silakan masuk menggunakan akun kamu."
         };
     }
-
-    /* =================================================
-       LOGIN
-    ================================================= */
-
-    async function login(emailInput, password) {
-
-        const email = normalizeEmail(emailInput);
-
-        if (!email || !password) {
-            return {
-                success: false,
-                message: "Email dan password wajib diisi."
-            };
-        }
-
-        const { data, error } = await supabaseClient.auth.signInWithPassword({
-            email: email,
-            password: password
-        });
-
-        if (error) {
-            return {
-                success: false,
-                message: getErrorMessage(error)
-            };
-        }
-
-        const user = data.user;
-
-        if (!user) {
-            await supabaseClient.auth.signOut();
-
-            return {
-                success: false,
-                message: "Data akun tidak ditemukan."
-            };
-        }
-
-        const profileResult = await getProfile(user.id);
-
-        if (!profileResult.success) {
-            await supabaseClient.auth.signOut();
-
-            return {
-                success: false,
-                message: profileResult.message
-            };
-        }
-
-        const profile = profileResult.profile;
-
-        if (profile.status === "pending") {
-            await supabaseClient.auth.signOut();
-
-            return {
-                success: false,
-                message: "Akun kamu masih menunggu persetujuan Admin Utama."
-            };
-        }
-
-        if (profile.status === "rejected") {
-            await supabaseClient.auth.signOut();
-
-            return {
-                success: false,
-                message: "Pendaftaran akun kamu ditolak. Hubungi Admin Utama."
-            };
-        }
-
-        if (profile.status !== "approved") {
-            await supabaseClient.auth.signOut();
-
-            return {
-                success: false,
-                message: "Status akun tidak valid."
-            };
-        }
-
-        if (
-            email === ADMIN_EMAIL &&
-            profile.role !== "admin"
-        ) {
-            await supabaseClient.auth.signOut();
-
-            return {
-                success: false,
-                message: "Akun admin belum memiliki hak akses administrator."
-            };
-        }
-
-        if (
-            email !== ADMIN_EMAIL &&
-            profile.role !== "petugas"
-        ) {
-            await supabaseClient.auth.signOut();
-
-            return {
-                success: false,
-                message: "Akun tidak memiliki hak akses yang sesuai."
-            };
-        }
-
-        return {
-            success: true,
-            role: profile.role,
-            user: profile,
-            message: profile.role === "admin"
-                ? "Login Admin Utama berhasil."
-                : "Login petugas berhasil."
-        };
-    }
-
-    /* =================================================
-       SESSION DAN PROFIL
-    ================================================= */
 
     async function getCurrentUser() {
+        const { data, error } = await supabaseClient.auth.getUser();
 
-        const {
-            data: { user },
-            error
-        } = await supabaseClient.auth.getUser();
-
-        if (error || !user) {
+        if (error || !data.user) {
             return null;
         }
 
-        const result = await getProfile(user.id);
-
-        return result.success ? result.profile : null;
+        return data.user;
     }
 
     async function requireLogin() {
+        const user = await getCurrentUser();
 
-        const {
-            data: { user },
-            error
-        } = await supabaseClient.auth.getUser();
-
-        if (error || !user) {
-            window.location.href = "login.html";
-            return false;
-        }
-
-        const result = await getProfile(user.id);
-
-        if (
-            !result.success ||
-            result.profile.status !== "approved"
-        ) {
-            await supabaseClient.auth.signOut();
-            window.location.href = "login.html";
+        if (!user) {
+            window.location.replace(
+                window.location.pathname.includes("/pages/")
+                    ? "../login.html"
+                    : "login.html"
+            );
             return false;
         }
 
@@ -295,116 +156,24 @@ const Auth = (() => {
     }
 
     async function requireAdmin() {
+        const user = await getCurrentUser();
 
-        const {
-            data: { user },
-            error
-        } = await supabaseClient.auth.getUser();
-
-        if (error || !user) {
-            window.location.href = "login.html";
-            return false;
-        }
-
-        const result = await getProfile(user.id);
-
-        if (
-            !result.success ||
-            result.profile.role !== "admin" ||
-            result.profile.status !== "approved"
-        ) {
+        if (!user || normalizeEmail(user.email) !== ADMIN_EMAIL) {
             alert("Akses ditolak. Halaman ini khusus Admin Utama.");
 
-            await supabaseClient.auth.signOut();
+            window.location.replace(
+                window.location.pathname.includes("/pages/")
+                    ? "../login.html"
+                    : "login.html"
+            );
 
-            window.location.href = "login.html";
             return false;
         }
 
         return true;
     }
 
-    /* =================================================
-       DAFTAR PETUGAS PENDING
-    ================================================= */
-
-    async function getPendingUsers() {
-
-        const { data, error } = await supabaseClient
-            .from("profiles")
-            .select("id, full_name, email, created_at, status")
-            .eq("role", "petugas")
-            .eq("status", "pending")
-            .order("created_at", { ascending: false });
-
-        if (error) {
-            console.error("Gagal mengambil pendaftar:", error);
-
-            return {
-                success: false,
-                message: error.message,
-                users: []
-            };
-        }
-
-        return {
-            success: true,
-            users: data || []
-        };
-    }
-
-    /* =================================================
-       PERSETUJUAN PETUGAS
-    ================================================= */
-
-    async function approveUser(userId) {
-
-        const { error } = await supabaseClient.rpc("approve_user", {
-            target_user_id: userId
-        });
-
-        if (error) {
-            return {
-                success: false,
-                message: error.message
-            };
-        }
-
-        return {
-            success: true,
-            message: "Akun petugas berhasil disetujui."
-        };
-    }
-
-    /* =================================================
-       PENOLAKAN PETUGAS
-    ================================================= */
-
-    async function rejectUser(userId) {
-
-        const { error } = await supabaseClient.rpc("reject_user", {
-            target_user_id: userId
-        });
-
-        if (error) {
-            return {
-                success: false,
-                message: error.message
-            };
-        }
-
-        return {
-            success: true,
-            message: "Pendaftaran petugas berhasil ditolak."
-        };
-    }
-
-    /* =================================================
-       LOGOUT
-    ================================================= */
-
     async function logout() {
-
         const { error } = await supabaseClient.auth.signOut();
 
         if (error) {
@@ -412,23 +181,18 @@ const Auth = (() => {
             return;
         }
 
-        const currentPath = window.location.pathname;
-
-        if (currentPath.includes("/pages/")) {
-            window.location.href = "../login.html";
-        } else {
-            window.location.href = "login.html";
-        }
+        window.location.replace(
+            window.location.pathname.includes("/pages/")
+                ? "../login.html"
+                : "login.html"
+        );
     }
 
     return {
-        register,
         login,
+        register,
         logout,
         getCurrentUser,
-        getPendingUsers,
-        approveUser,
-        rejectUser,
         requireLogin,
         requireAdmin
     };
@@ -436,142 +200,102 @@ const Auth = (() => {
 })();
 
 
-/* =====================================================
-   REGISTER DAN LOGIN PAGE
-===================================================== */
+/ =====================================================
+   FORM LOGIN DAN REGISTER
+===================================================== /
 
 document.addEventListener("DOMContentLoaded", function () {
-
-    /* ================================================
-       REGISTER PAGE
-    ================================================ */
 
     const registerForm = document.getElementById("registerForm");
 
     if (registerForm) {
-
         registerForm.addEventListener("submit", async function (event) {
-
             event.preventDefault();
 
             const button = document.getElementById("registerButton");
             const errorBox = document.getElementById("registerError");
-
             const buttonText = button?.querySelector(".button-text");
-
-            const originalText = buttonText
-                ? buttonText.textContent
-                : "Ajukan Pendaftaran";
-
-            const result = await Auth.register({
-                name: document.getElementById("fullName").value,
-                email: document.getElementById("email").value,
-                password: document.getElementById("password").value,
-                confirmPassword: document.getElementById("confirmPassword").value
-            });
-
-            if (!result.success) {
-                showMessage(errorBox, result.message, true);
-                return;
-            }
 
             if (button) button.disabled = true;
 
-            if (buttonText) {
-                buttonText.textContent = "Pendaftaran berhasil";
+            try {
+                const result = await Auth.register({
+                    name: document.getElementById("fullName").value,
+                    email: document.getElementById("email").value,
+                    password: document.getElementById("password").value,
+                    confirmPassword: document.getElementById("confirmPassword").value
+                });
+
+                if (!result.success) {
+                    showMessage(errorBox, result.message, true);
+                    return;
+                }
+
+                alert(result.message);
+                window.location.replace("login.html");
+
+            } catch (error) {
+                showMessage(errorBox, error.message, true);
+            } finally {
+                if (button) button.disabled = false;
+                if (buttonText) buttonText.textContent = "Ajukan Pendaftaran";
             }
-
-            alert(result.message);
-
-            window.location.href = "login.html";
         });
     }
-
-
-    /* ================================================
-       LOGIN PAGE
-    ================================================ */
 
     const loginForm = document.getElementById("loginForm");
 
     if (loginForm) {
-
         loginForm.addEventListener("submit", async function (event) {
-
             event.preventDefault();
 
             const button = document.getElementById("loginButton");
             const errorBox = document.getElementById("loginError");
-
             const buttonText = button?.querySelector(".button-text");
 
             const email = document.getElementById("email").value;
             const password = document.getElementById("password").value;
 
             if (button) button.disabled = true;
-
-            if (buttonText) {
-                buttonText.textContent = "Memproses login...";
-            }
-
-            let result;
+            if (buttonText) buttonText.textContent = "Memproses login...";
 
             try {
-                result = await Auth.login(email, password);
-            } catch (error) {
-                console.error("Kesalahan proses login:", error);
+                const result = await Auth.login(email, password);
 
-                result = {
-                    success: false,
-                    message: error?.message ||
-                        "Terjadi kesalahan saat memproses login."
-                };
-            }
-
-            if (!result.success) {
-
-                showMessage(errorBox, result.message, true);
-
-                if (button) button.disabled = false;
-
-                if (buttonText) {
-                    buttonText.textContent = "Masuk ke Dashboard";
+                if (!result.success) {
+                    showMessage(errorBox, result.message, true);
+                    return;
                 }
 
-                return;
-            }
+                if (buttonText) buttonText.textContent = "Login berhasil...";
 
-            const container = document.querySelector(".login-container");
-
-            setTimeout(function () {
-
-                if (container) {
-                    container.classList.add("leaving");
-                }
+                const container = document.querySelector(".login-container");
 
                 setTimeout(function () {
+                    if (container) container.classList.add("leaving");
 
-                    if (result.role === "admin") {
-                        window.location.href = "admin-approval.html";
-                    } else {
-                        window.location.href = "dashboard.html";
-                    }
+                    setTimeout(function () {
+                        window.location.replace(
+                            result.role === "admin"
+                                ? "admin-approval.html"
+                                : "dashboard.html"
+                        );
+                    }, 400);
 
-                }, 650);
+                }, 200);
 
-            }, 300);
+            } catch (error) {
+                console.error("Kesalahan login:", error);
+                showMessage(errorBox, error.message || "Terjadi kesalahan saat login.", true);
+
+                if (button) button.disabled = false;
+                if (buttonText) buttonText.textContent = "Masuk ke Dashboard";
+            }
         });
     }
 
-
-    /* ================================================
-       SHOW / HIDE PASSWORD
-    ================================================ */
-
     document.querySelectorAll(".toggle-password").forEach(function (button) {
-
         button.addEventListener("click", function () {
-
             const targetId = button.dataset.target ||
                 (button.id === "togglePassword" ? "password" : null);
 
@@ -580,23 +304,19 @@ document.addEventListener("DOMContentLoaded", function () {
             if (!input) return;
 
             const isPassword = input.type === "password";
-
             input.type = isPassword ? "text" : "password";
-
             button.textContent = isPassword ? "Sembunyi" : "Lihat";
         });
-
     });
 
 });
 
 
-/* =====================================================
+/ =====================================================
    MESSAGE HELPER
 ===================================================== */
 
 function showMessage(element, message, isError = false) {
-
     if (!element) return;
 
     element.textContent = message;

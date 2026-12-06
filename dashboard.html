@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -9,11 +8,9 @@
     <title>Dashboard | BANSOS SMART</title>
 
     <!-- Google Fonts -->
-    
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- CSS -->
     <link rel="stylesheet" href="assets/css/dashboard.css">
@@ -42,7 +39,7 @@
                 <p>Decision Support System</p>
             </div>
 
-            <button class="sidebar-close" id="closeSidebar">
+            <button class="sidebar-close" id="closeSidebar" type="button">
                 <i data-lucide="x"></i>
             </button>
         </div>
@@ -92,9 +89,9 @@
             </a>
 
             <a href="pages/riwayat.html" class="nav-link" id="activityLink">
-    <i data-lucide="history"></i>
-    <span>Riwayat Aktivitas</span>
-</a>
+                <i data-lucide="history"></i>
+                <span>Riwayat Aktivitas</span>
+            </a>
 
             <a href="#" class="nav-link" id="settingsLink">
                 <i data-lucide="settings"></i>
@@ -104,6 +101,7 @@
         </nav>
 
         <div class="sidebar-bottom">
+
             <div class="help-card">
                 <div class="help-icon">
                     <i data-lucide="headset"></i>
@@ -112,7 +110,7 @@
                 <h4>Butuh Bantuan?</h4>
                 <p>Pelajari cara menggunakan sistem BANSOS SMART.</p>
 
-                <button id="helpButton">
+                <button id="helpButton" type="button">
                     Pusat Bantuan
                     <i data-lucide="arrow-up-right"></i>
                 </button>
@@ -123,6 +121,7 @@
                 Sistem Administrasi
                 <span class="version">v1.0</span>
             </div>
+
         </div>
 
     </aside>
@@ -136,7 +135,7 @@
 
             <div class="header-left">
 
-                <button class="icon-button mobile-menu" id="menuToggle">
+                <button class="icon-button mobile-menu" id="menuToggle" type="button">
                     <i data-lucide="menu"></i>
                 </button>
 
@@ -146,6 +145,7 @@
                     </div>
 
                     <h1>Dashboard Overview</h1>
+
                     <p class="header-subtitle">
                         Pantau dan kelola prioritas penerima bantuan sosial.
                     </p>
@@ -160,17 +160,20 @@
                     <span id="currentDate">Memuat tanggal...</span>
                 </div>
 
-                <button class="icon-button notification-button" id="notificationButton" aria-label="Notifikasi">
+                <button class="icon-button notification-button"
+                        id="notificationButton"
+                        type="button"
+                        aria-label="Notifikasi">
                     <i data-lucide="bell"></i>
                     <span class="notification-dot"></span>
                 </button>
 
                 <div class="profile">
-                    <div class="avatar">A</div>
+                    <div class="avatar">P</div>
 
                     <div class="profile-info">
-                        <strong>Administrator</strong>
-                        <span>Super Admin</span>
+                        <strong>Pengguna</strong>
+                        <span>Pengguna Sistem</span>
                     </div>
 
                     <i data-lucide="chevron-down" class="profile-arrow"></i>
@@ -188,6 +191,7 @@
             <section class="welcome-section">
 
                 <div class="welcome-content">
+
                     <span class="welcome-tag">
                         <i data-lucide="sparkles"></i>
                         PUSAT INFORMASI BANSOS
@@ -202,6 +206,7 @@
                     </p>
 
                     <div class="welcome-actions">
+
                         <a href="pages/alternatif.html" class="primary-button">
                             <i data-lucide="plus"></i>
                             Kelola Data Penerima
@@ -211,19 +216,25 @@
                             <i data-lucide="calculator"></i>
                             Proses Perhitungan
                         </a>
+
                     </div>
+
                 </div>
 
                 <div class="welcome-decoration">
+
                     <div class="decoration-circle circle-one"></div>
                     <div class="decoration-circle circle-two"></div>
+
                     <div class="decoration-icon">
                         <i data-lucide="hand-heart"></i>
                     </div>
+
                     <div class="decoration-caption">
                         <strong>Transparan & Terukur</strong>
                         <span>Data-driven decision support</span>
                     </div>
+
                 </div>
 
             </section>
@@ -233,6 +244,7 @@
             <section class="section-block">
 
                 <div class="section-heading">
+
                     <div>
                         <h3>Ringkasan Sistem</h3>
                         <p>Informasi utama pengelolaan bantuan sosial.</p>
@@ -241,77 +253,94 @@
                     <span class="live-status">
                         <span></span> Data Sistem
                     </span>
+
                 </div>
 
                 <div class="stats-grid">
 
                     <article class="stat-card">
+
                         <div class="stat-top">
                             <div class="stat-icon blue">
                                 <i data-lucide="users"></i>
                             </div>
+
                             <span class="stat-trend positive">
                                 <i data-lucide="trending-up"></i> Total
                             </span>
                         </div>
 
                         <p class="stat-label">Total Calon Penerima</p>
-                       <h2 class="counter" id="totalAlternatif">0</h2>
+                        <h2 class="counter" id="totalAlternatif">0</h2>
+
                         <div class="stat-bottom">
                             <span>Seluruh data alternatif</span>
                             <i data-lucide="arrow-up-right"></i>
                         </div>
+
                     </article>
 
 
                     <article class="stat-card">
+
                         <div class="stat-top">
                             <div class="stat-icon green">
                                 <i data-lucide="user-check"></i>
                             </div>
+
                             <span class="stat-trend positive">Prioritas</span>
                         </div>
 
                         <p class="stat-label">Prioritas Penerima</p>
-                         <h2 class="counter" id="totalPrioritas">0</h2>
+                        <h2 class="counter" id="totalPrioritas">0</h2>
+
                         <div class="stat-bottom">
                             <span>Contoh hasil seleksi</span>
                             <i data-lucide="arrow-up-right"></i>
                         </div>
+
                     </article>
 
 
                     <article class="stat-card">
+
                         <div class="stat-top">
                             <div class="stat-icon orange">
                                 <i data-lucide="clipboard-list"></i>
                             </div>
+
                             <span class="stat-trend neutral">Kriteria</span>
                         </div>
 
                         <p class="stat-label">Total Kriteria</p>
                         <h2 class="counter" id="totalKriteria">0</h2>
+
                         <div class="stat-bottom">
                             <span>Parameter penilaian</span>
                             <i data-lucide="arrow-up-right"></i>
                         </div>
+
                     </article>
 
 
                     <article class="stat-card">
+
                         <div class="stat-top">
                             <div class="stat-icon purple">
                                 <i data-lucide="calculator"></i>
                             </div>
+
                             <span class="stat-trend positive">SAW</span>
                         </div>
 
                         <p class="stat-label">Proses Perhitungan</p>
-                         <h2 class="counter" id="totalPerhitungan">0</h2>
+                        <h2 class="counter" id="totalPerhitungan">0</h2>
+
                         <div class="stat-bottom">
                             <span>Contoh riwayat proses</span>
                             <i data-lucide="arrow-up-right"></i>
                         </div>
+
                     </article>
 
                 </div>
@@ -325,14 +354,18 @@
                 <article class="panel chart-panel">
 
                     <div class="panel-header">
+
                         <div>
                             <h3>Distribusi Calon Penerima</h3>
                             <p>Contoh sebaran berdasarkan wilayah.</p>
                         </div>
 
-                        <button class="more-button" id="distributionInfo">
+                        <button class="more-button"
+                                id="distributionInfo"
+                                type="button">
                             <i data-lucide="ellipsis"></i>
                         </button>
+
                     </div>
 
                     <div class="chart-container">
@@ -345,12 +378,14 @@
                 <article class="panel chart-panel">
 
                     <div class="panel-header">
+
                         <div>
                             <h3>Komposisi Prioritas</h3>
                             <p>Contoh kategori hasil penilaian.</p>
                         </div>
 
                         <span class="chart-label">Data Demo</span>
+
                     </div>
 
                     <div class="chart-container doughnut-container">
@@ -366,6 +401,7 @@
             <section class="panel table-panel">
 
                 <div class="panel-header table-heading">
+
                     <div>
                         <h3>Calon Penerima Terbaru</h3>
                         <p>Contoh data alternatif untuk pratinjau dashboard.</p>
@@ -375,11 +411,13 @@
                         Lihat Semua
                         <i data-lucide="arrow-right"></i>
                     </a>
+
                 </div>
 
                 <div class="table-responsive">
 
                     <table>
+
                         <thead>
                             <tr>
                                 <th>Nama Calon Penerima</th>
@@ -457,6 +495,7 @@
                             </tr>
 
                         </tbody>
+
                     </table>
 
                 </div>
@@ -480,14 +519,14 @@
 <!-- MOBILE OVERLAY -->
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-<!-- ========================================
-     MODAL PENGATURAN ADMINISTRATOR
-========================================= -->
+
+<!-- MODAL PENGATURAN ADMINISTRATOR -->
 <div class="modal-overlay" id="settingsModal" aria-hidden="true">
 
     <div class="modal-card">
 
         <div class="modal-header">
+
             <div>
                 <h2>Pengaturan Administrator</h2>
                 <p>Kelola informasi akun administrator BANSOS SMART.</p>
@@ -500,6 +539,7 @@
                 aria-label="Tutup">
                 &times;
             </button>
+
         </div>
 
         <form id="settingsForm">
@@ -507,10 +547,7 @@
             <div class="modal-body">
 
                 <div class="form-group">
-                    <label for="adminName">
-                        Nama Administrator
-                    </label>
-
+                    <label for="adminName">Nama Administrator</label>
                     <input
                         type="text"
                         id="adminName"
@@ -520,22 +557,16 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="adminRole">
-                        Hak Akses
-                    </label>
-
+                    <label for="adminRole">Hak Akses</label>
                     <input
                         type="text"
                         id="adminRole"
-                        value="Super Admin"
+                        value="Pengguna Sistem"
                         readonly>
                 </div>
 
                 <div class="form-group">
-                    <label for="appName">
-                        Nama Aplikasi
-                    </label>
-
+                    <label for="appName">Nama Aplikasi</label>
                     <input
                         type="text"
                         id="appName"
@@ -544,10 +575,7 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="appVersion">
-                        Versi Aplikasi
-                    </label>
-
+                    <label for="appVersion">Versi Aplikasi</label>
                     <input
                         type="text"
                         id="appVersion"
@@ -566,9 +594,7 @@
                     Batal
                 </button>
 
-                <button
-                    type="submit"
-                    class="modal-primary">
+                <button type="submit" class="modal-primary">
                     <i data-lucide="save"></i>
                     Simpan Pengaturan
                 </button>
@@ -582,14 +608,13 @@
 </div>
 
 
-<!-- ========================================
-     MODAL PUSAT BANTUAN
-========================================= -->
+<!-- MODAL PUSAT BANTUAN -->
 <div class="modal-overlay" id="helpModal" aria-hidden="true">
 
     <div class="modal-card help-modal-card">
 
         <div class="modal-header">
+
             <div>
                 <h2>Pusat Bantuan</h2>
                 <p>Panduan penggunaan sistem BANSOS SMART.</p>
@@ -602,6 +627,7 @@
                 aria-label="Tutup">
                 &times;
             </button>
+
         </div>
 
         <div class="modal-body">
@@ -610,17 +636,13 @@
                 <div class="help-item-icon">
                     <i data-lucide="users"></i>
                 </div>
-
                 <div>
                     <h3>1. Data Alternatif</h3>
                     <p>
                         Digunakan untuk menambahkan, mengubah,
                         dan mengelola data calon penerima bantuan sosial.
                     </p>
-
-                    <a href="pages/alternatif.html">
-                        Buka Data Alternatif
-                    </a>
+                    <a href="pages/alternatif.html">Buka Data Alternatif</a>
                 </div>
             </div>
 
@@ -628,17 +650,13 @@
                 <div class="help-item-icon">
                     <i data-lucide="list-checks"></i>
                 </div>
-
                 <div>
                     <h3>2. Data Kriteria</h3>
                     <p>
                         Digunakan untuk mengatur kriteria penilaian,
                         jenis kriteria, dan bobot setiap kriteria.
                     </p>
-
-                    <a href="pages/kriteria.html">
-                        Buka Data Kriteria
-                    </a>
+                    <a href="pages/kriteria.html">Buka Data Kriteria</a>
                 </div>
             </div>
 
@@ -646,17 +664,13 @@
                 <div class="help-item-icon">
                     <i data-lucide="clipboard-list"></i>
                 </div>
-
                 <div>
                     <h3>3. Data Penilaian</h3>
                     <p>
                         Digunakan untuk memasukkan nilai setiap
                         alternatif berdasarkan kriteria yang tersedia.
                     </p>
-
-                    <a href="pages/penilaian.html">
-                        Buka Data Penilaian
-                    </a>
+                    <a href="pages/penilaian.html">Buka Data Penilaian</a>
                 </div>
             </div>
 
@@ -664,17 +678,13 @@
                 <div class="help-item-icon">
                     <i data-lucide="calculator"></i>
                 </div>
-
                 <div>
                     <h3>4. Perhitungan SAW</h3>
                     <p>
                         Digunakan untuk melakukan normalisasi
                         dan perhitungan menggunakan metode Simple Additive Weighting.
                     </p>
-
-                    <a href="pages/perhitungan.html">
-                        Buka Perhitungan SAW
-                    </a>
+                    <a href="pages/perhitungan.html">Buka Perhitungan SAW</a>
                 </div>
             </div>
 
@@ -682,17 +692,13 @@
                 <div class="help-item-icon">
                     <i data-lucide="trophy"></i>
                 </div>
-
                 <div>
                     <h3>5. Hasil Perankingan</h3>
                     <p>
                         Menampilkan hasil perhitungan dan urutan
                         prioritas calon penerima bantuan sosial.
                     </p>
-
-                    <a href="pages/hasil.html">
-                        Buka Hasil Perankingan
-                    </a>
+                    <a href="pages/hasil.html">Buka Hasil Perankingan</a>
                 </div>
             </div>
 
@@ -700,17 +706,13 @@
                 <div class="help-item-icon">
                     <i data-lucide="file-chart-column"></i>
                 </div>
-
                 <div>
                     <h3>6. Laporan</h3>
                     <p>
                         Digunakan untuk melihat dan mengelola
                         laporan hasil pengolahan data sistem.
                     </p>
-
-                    <a href="pages/laporan.html">
-                        Buka Laporan
-                    </a>
+                    <a href="pages/laporan.html">Buka Laporan</a>
                 </div>
             </div>
 
@@ -718,31 +720,25 @@
                 <div class="help-item-icon">
                     <i data-lucide="history"></i>
                 </div>
-
                 <div>
                     <h3>7. Riwayat Aktivitas</h3>
                     <p>
                         Menampilkan catatan aktivitas yang
                         dilakukan dalam sistem.
                     </p>
-
-                    <a href="pages/riwayat.html">
-                        Buka Riwayat Aktivitas
-                    </a>
+                    <a href="pages/riwayat.html">Buka Riwayat Aktivitas</a>
                 </div>
             </div>
 
         </div>
 
         <div class="modal-footer">
-
             <button
                 type="button"
                 class="modal-secondary"
                 data-close-modal="helpModal">
                 Tutup
             </button>
-
         </div>
 
     </div>
@@ -750,67 +746,102 @@
 </div>
 
 
-<!-- ========================================
-     TOAST NOTIFICATION
-========================================= -->
+<!-- TOAST NOTIFICATION -->
 <div class="toast" id="toast">
-
     <i data-lucide="info"></i>
-
     <span id="toastMessage">Informasi</span>
-
 </div>
 
 
 <!-- ========================================
-     AUTENTIKASI DAN HAK AKSES
+     SUPABASE DAN AUTENTIKASI
+     Tanpa pemeriksaan tabel profiles,
+     role, maupun status akun.
 ========================================= -->
 
-<script src="assets/js/auth.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
 
 <script>
 (function () {
 
-    const currentUser = Auth.getCurrentUser();
+    async function initializeDashboard() {
 
-    // Jika belum login, arahkan ke halaman login.
-    if (!currentUser) {
-        window.location.replace("login.html");
-        return;
+        // Pastikan konfigurasi Supabase tersedia.
+        if (!window.supabaseClient) {
+            console.error("Supabase client belum tersedia.");
+            return;
+        }
+
+        // Cek sesi login Supabase saja.
+        const { data, error } =
+            await window.supabaseClient.auth.getSession();
+
+        if (error) {
+            console.error("Gagal memeriksa sesi:", error.message);
+            window.location.replace("login.html");
+            return;
+        }
+
+        // Jika tidak ada sesi, arahkan ke halaman login.
+        if (!data.session) {
+            window.location.replace("login.html");
+            return;
+        }
+
+        const user = data.session.user;
+
+        // Ambil nama dari metadata Auth atau email.
+        const displayName =
+            user.user_metadata?.full_name ||
+            user.user_metadata?.name ||
+            user.email?.split("@")[0] ||
+            "Pengguna";
+
+        const profileName =
+            document.querySelector(".profile-info strong");
+
+        const profileRole =
+            document.querySelector(".profile-info span");
+
+        const avatar =
+            document.querySelector(".avatar");
+
+        if (profileName) {
+            profileName.textContent = displayName;
+        }
+
+        if (profileRole) {
+            profileRole.textContent = "Pengguna Sistem";
+        }
+
+        if (avatar) {
+            avatar.textContent =
+                displayName.charAt(0).toUpperCase();
+        }
+
+        // Isi nama pada pengaturan.
+        const adminNameInput =
+            document.getElementById("adminName");
+
+        if (adminNameInput) {
+            adminNameInput.value = displayName;
+        }
     }
 
-    // Hanya Admin dan Petugas yang diizinkan.
-    if (
-        currentUser.role !== "admin" &&
-        currentUser.role !== "petugas"
-    ) {
-        window.location.replace("login.html");
-        return;
-    }
-
-    // Tampilkan identitas pengguna.
-    const profileName = document.querySelector(".profile-info strong");
-    const profileRole = document.querySelector(".profile-info span");
-    const avatar = document.querySelector(".avatar");
-
-    if (profileName) {
-        profileName.textContent = currentUser.name || "Pengguna";
-    }
-
-    if (profileRole) {
-        profileRole.textContent =
-            currentUser.role === "admin"
-                ? "Admin Utama"
-                : "Petugas";
-    }
-
-    if (avatar) {
-        avatar.textContent =
-            (currentUser.name || "P").charAt(0).toUpperCase();
+    // Jalankan setelah dokumen selesai dimuat.
+    if (document.readyState === "loading") {
+        document.addEventListener(
+            "DOMContentLoaded",
+            initializeDashboard
+        );
+    } else {
+        initializeDashboard();
     }
 
 })();
 </script>
+
 
 <!-- ========================================
      SCRIPT APLIKASI

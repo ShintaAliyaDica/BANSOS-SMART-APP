@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -127,39 +126,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         });
     }
 
-    // Memastikan pengguna sudah login dan merupakan admin aktif.
-    async function checkAdmin() {
-        const { data: { user }, error } =
-            await supabaseClient.auth.getUser();
-
-        if (error || !user) {
-            window.location.href = "login.html";
-            return false;
-        }
-
-        const { data: profile, error: profileError } =
-            await supabaseClient
-                .from("profiles")
-                .select("role, status")
-                .eq("id", user.id)
-                .single();
-
-        if (
-            profileError ||
-            !profile ||
-            profile.role !== "admin" ||
-            profile.status !== "approved"
-        ) {
-            alert("Akses ditolak. Halaman ini khusus Admin Utama.");
-            await supabaseClient.auth.signOut();
-            window.location.href = "login.html";
-            return false;
-        }
-
-        return true;
-    }
-
-    // Mengambil pendaftar petugas dari Supabase.
+    // Mengambil daftar pendaftar petugas dari Supabase.
     async function renderApplicants() {
 
         tableBody.innerHTML = `
@@ -178,7 +145,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             .order("created_at", { ascending: false });
 
         if (error) {
-            console.error(error);
+            console.error("Gagal mengambil pendaftar:", error);
 
             pendingCount.textContent = "0";
             tableBody.innerHTML = `
@@ -215,7 +182,7 @@ document.addEventListener("DOMContentLoaded", async function () {
                     <td>${index + 1}</td>
                     <td><strong>${escapeHTML(user.full_name)}</strong></td>
                     <td>${escapeHTML(user.email || "-")}</td>
-                    <td>${registrationDate}</td>
+                    <td>${escapeHTML(registrationDate)}</td>
                     <td><span class="status-pending">Menunggu</span></td>
                     <td>
                         <div class="action-buttons">
@@ -241,7 +208,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         }).join("");
     }
 
-    // Menyetujui atau menolak pendaftaran melalui fungsi database.
+    // Memproses persetujuan atau penolakan pendaftar.
     tableBody.addEventListener("click", async function (event) {
 
         const button = event.target.closest("button[data-action]");
@@ -250,7 +217,6 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         const userId = button.dataset.id;
         const action = button.dataset.action;
-
         const approved = action === "approve";
 
         const confirmation = confirm(
@@ -274,7 +240,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         button.disabled = false;
 
         if (error) {
-            console.error(error);
+            console.error("Gagal memproses akun:", error);
             alert("Gagal memproses akun: " + error.message);
             return;
         }
@@ -288,8 +254,10 @@ document.addEventListener("DOMContentLoaded", async function () {
         await renderApplicants();
     });
 
+    // Memuat ulang daftar pendaftar.
     refreshButton.addEventListener("click", renderApplicants);
 
+    // Keluar dari akun Supabase.
     logoutButton.addEventListener("click", async function () {
 
         if (!confirm("Apakah kamu yakin ingin keluar dari sistem?")) {
@@ -306,10 +274,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         window.location.href = "login.html";
     });
 
-    const isAdmin = await checkAdmin();
-
-    if (!isAdmin) return;
-
+    // Langsung tampilkan daftar tanpa checkAdmin atau pemeriksaan profiles.
     await renderApplicants();
 
 });
