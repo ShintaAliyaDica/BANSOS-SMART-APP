@@ -877,77 +877,643 @@ function closeRankingModal() {
 
 
 /* =====================================================
-   17. EXPORT EXCEL
+   17. EXPORT EXCEL - SAW OTOMATIS
+   7 SHEETS + FORMULA EXCEL MANDIRI
 ===================================================== */
 
 function exportExcel() {
-    if (!resultData || rankingData.length === 0) {
-        showToast("Belum ada hasil untuk diekspor.");
-        return;
-    }
 
-    if (typeof XLSX === "undefined") {
-        showToast("Library Excel belum berhasil dimuat.");
-        return;
-    }
+    try {
 
-    const rows = rankingData.map(item => {
-        const row = {
-            "Peringkat": item.rank,
-            "ID Alternatif": item.id,
-            "Nama Calon Penerima": item.name,
-            "Wilayah": item.region || "-"
-        };
+        // 1. VALIDASI LIBRARY DAN HASIL
+        if (typeof XLSX === "undefined") {
+            showToast("Library Excel belum berhasil dimuat.");
+            return;
+        }
 
-        resultData.criteria.forEach(criterion => {
-            const detail = item.details?.[criterion.id];
+        if (!resultData || rankingData.length === 0) {
+            showToast("Belum ada hasil SAW untuk diekspor.");
+            return;
+        }
 
-            row[`Normalisasi ${criterion.id}`] =
-                detail ? detail.normalized : "";
+        // 2. AMBIL DATA ASLI DARI LOCAL STORAGE
+        const alternatives = JSON.parse(
+            localStorage.getItem(ALTERNATIVE_KEY) || "[]"
+        );
 
-            row[`Bobot ${criterion.id}`] =
-                Number(criterion.weight);
+        const assessments = JSON.parse(
+            localStorage.getItem(ASSESSMENT_KEY) || "[]"
+        );
 
-            row[`Nilai Terbobot ${criterion.id}`] =
-                detail ? detail.weightedValue : "";
+        const criteria = JSON.parse(
+            localStorage.getItem(CRITERIA_KEY) || "[]"
+        );
+
+        if (
+            !Array.isArray(alternatives) ||
+            !Array.isArray(assessments) ||
+            !Array.isArray(criteria) ||
+            criteria.length === 0
+        ) {
+            throw new Error("Struktur data sumber tidak valid.");
+        }
+
+        // 3. VALIDASI BOBOT
+        const totalWeight = criteria.reduce(
+            (total, item) => total + Number(item.weight),
+            0
+        );
+
+        if (Math.abs(totalWeight - 100) > 0.000001) {
+            throw new Error("Total bobot kriteria harus 100%.");
+        }
+
+        // 4. AMBIL ALTERNATIF YANG SIAP DIHITUNG
+        const readyAlternatives = alternatives.filter(alternative => {
+
+            if (alternative.status !== "Terverifikasi") {
+                return false;
+            }
+
+            const assessment = assessments.find(
+                item => item.alternativeId === alternative.id
+            );
+
+            if (!assessment) return false;
+
+            return criteria.every(criterion => {
+
+                const value = assessment.values?.[criterion.id];
+
+                return (
+                    value !== undefined &&
+                    value !== null &&
+                    String(value).trim() !== "" &&
+                    Number.isFinite(Number(value))
+                );
+
+            });
+
         });
 
-        row["Nilai Preferensi"] = item.score;
+        if (readyAlternatives.length === 0) {
+            throw new Error("Tidak ada alternatif siap dihitung.");
+        }
 
-        return row;
-    });
+        // Pastikan hasil website berasal dari alternatif yang sama.
+        const savedIds = (resultData.matrixX || [])
+            .map(item => String(item.id))
+            .sort();
 
-    const worksheet = XLSX.utils.json_to_sheet(rows);
+        const currentIds = readyAlternatives
+            .map(item => String(item.id))
+            .sort();
 
-    worksheet["!cols"] = [
-        { wch: 12 },
-        { wch: 17 },
-        { wch: 28 },
-        { wch: 22 },
+        if (JSON.stringify(savedIds) !== JSON.stringify(currentIds)) {
+            throw new Error(
+                "Data alternatif berubah. Jalankan ulang perhitungan SAW."
+            );
+        }
 
-        ...resultData.criteria.flatMap(() => [
+        // 5. BUAT WORKBOOK
+        const workbook = XLSX.utils.book_new();
+
+        // Helper untuk membuat formula Excel.
+        function setFormula(sheet, address, formula) {
+            sheet[address] = {
+                t: "n",
+                f: formula
+            };
+        }
+
+        function col(index) {
+            return XLSX.utils.encode_col(index);
+        }
+
+        // =================================================
+        // SHEET 1: DATA ALTERNATIF
+        // =================================================
+
+        const alternativeRows = [
+            ["ID Alternatif", "Nama Calon Penerima", "Wilayah", "Status"]
+        ];
+
+        alternatives.forEach(item => {
+            alternativeRows.push([
+                item.id,
+                item.name || "-",
+                item.region || "-",
+                item.status || "-"
+            ]);
+        });
+
+        const wsAlternatif = XLSX.utils.aoa_to_sheet(
+            alternativeRows
+        );
+
+        wsAlternatif["!cols"] = [
             { wch: 18 },
+            { wch: 30 },
+            { wch: 24 },
+            { wch: 18 }
+        ];
+
+        XLSX.utils.book_append_sheet(
+            workbook,
+            wsAlternatif,
+            "Data_Alternatif"
+        );
+
+        // =================================================
+        // SHEET 2: DATA PENILAIAN
+        // =================================================
+
+        const assessmentHeaders = [
+            "ID Alternatif",
+            ...criteria.map(item => item.id)
+        ];
+
+        const assessmentRows = [assessmentHeaders];
+
+        const assessmentRowMap = new Map();
+
+        alternatives.forEach((alternative, index) => {
+
+            const assessment = assessments.find(
+                item => item.alternativeId === alternative.id
+            );
+
+            const row = [
+                alternative.id,
+                ...criteria.map(criterion => {
+
+                    const value = assessment?.values?.[criterion.id];
+
+                    return value === undefined ||
+                        value === null ||
+                        String(value).trim() === ""
+                        ? ""
+                        : Number(value);
+
+                })
+            ];
+
+            assessmentRows.push(row);
+
+            assessmentRowMap.set(
+                String(alternative.id),
+                index + 2
+            );
+
+        });
+
+        const wsPenilaian = XLSX.utils.aoa_to_sheet(
+            assessmentRows
+        );
+
+        wsPenilaian["!cols"] = [
+            { wch: 20 },
+            ...criteria.map(() => ({ wch: 18 }))
+        ];
+
+        XLSX.utils.book_append_sheet(
+            workbook,
+            wsPenilaian,
+            "Data_Penilaian"
+        );
+
+        // =================================================
+        // SHEET 3: KRITERIA DAN BOBOT
+        // =================================================
+
+        const criteriaRows = [
+            [
+                "ID Kriteria",
+                "Nama Kriteria",
+                "Jenis Atribut",
+                "Bobot (%)",
+                "Bobot Desimal"
+            ]
+        ];
+
+        criteria.forEach(item => {
+            criteriaRows.push([
+                item.id,
+                item.name,
+                item.type,
+                Number(item.weight),
+                Number(item.weight) / 100
+            ]);
+        });
+
+        const wsKriteria = XLSX.utils.aoa_to_sheet(
+            criteriaRows
+        );
+
+        wsKriteria["!cols"] = [
+            { wch: 16 },
+            { wch: 30 },
+            { wch: 18 },
+            { wch: 15 },
+            { wch: 18 }
+        ];
+
+        XLSX.utils.book_append_sheet(
+            workbook,
+            wsKriteria,
+            "Kriteria_Bobot"
+        );
+
+        // =================================================
+        // SHEET 4: MATRIKS KEPUTUSAN X
+        // =================================================
+
+        const matrixHeaders = [
+            "ID Alternatif",
+            "Nama Calon Penerima",
+            "Wilayah",
+            ...criteria.map(item => item.id)
+        ];
+
+        const matrixRows = [matrixHeaders];
+
+        readyAlternatives.forEach(alternative => {
+
+            matrixRows.push([
+                alternative.id,
+                alternative.name || "-",
+                alternative.region || "-",
+                ...criteria.map(() => null)
+            ]);
+
+        });
+
+        const wsMatrix = XLSX.utils.aoa_to_sheet(matrixRows);
+
+        // Hubungkan nilai Matriks X dengan Data Penilaian.
+        readyAlternatives.forEach((alternative, rowIndex) => {
+
+            const excelRow = rowIndex + 2;
+
+            const assessmentRow = assessmentRowMap.get(
+                String(alternative.id)
+            );
+
+            criteria.forEach((criterion, criterionIndex) => {
+
+                const targetCol = col(3 + criterionIndex);
+                const sourceCol = col(1 + criterionIndex);
+
+                setFormula(
+                    wsMatrix,
+                    `${targetCol}${excelRow}`,
+                    `'Data_Penilaian'!${sourceCol}${assessmentRow}`
+                );
+
+            });
+
+        });
+
+        wsMatrix["!cols"] = [
+            { wch: 18 },
+            { wch: 30 },
+            { wch: 22 },
+            ...criteria.map(() => ({ wch: 18 }))
+        ];
+
+        XLSX.utils.book_append_sheet(
+            workbook,
+            wsMatrix,
+            "Matriks_X"
+        );
+
+        // =================================================
+        // SHEET 5: NORMALISASI R
+        // =================================================
+
+        const normalHeaders = [
+            "ID Alternatif",
+            "Nama Calon Penerima",
+            "Wilayah",
+            ...criteria.map(item => item.id)
+        ];
+
+        const normalRows = [normalHeaders];
+
+        readyAlternatives.forEach(alternative => {
+
+            normalRows.push([
+                alternative.id,
+                alternative.name || "-",
+                alternative.region || "-",
+                ...criteria.map(() => null)
+            ]);
+
+        });
+
+        const wsNormal = XLSX.utils.aoa_to_sheet(normalRows);
+
+        const lastMatrixRow = readyAlternatives.length + 1;
+
+        readyAlternatives.forEach((alternative, rowIndex) => {
+
+            const excelRow = rowIndex + 2;
+
+            criteria.forEach((criterion, criterionIndex) => {
+
+                const matrixCol = col(3 + criterionIndex);
+                const normalCol = col(3 + criterionIndex);
+
+                const matrixRange =
+                    `'Matriks_X'!$${matrixCol}$2:$${matrixCol}$${lastMatrixRow}`;
+
+                const originalValue =
+                    `'Matriks_X'!${matrixCol}${excelRow}`;
+
+                let formula;
+
+                if (criterion.type === "Benefit") {
+
+                    formula =
+                        `${originalValue}/MAX(${matrixRange})`;
+
+                } else if (criterion.type === "Cost") {
+
+                    formula =
+                        `MIN(${matrixRange})/${originalValue}`;
+
+                } else {
+
+                    throw new Error(
+                        `Jenis kriteria ${criterion.id} tidak valid.`
+                    );
+
+                }
+
+                // Validasi sama dengan mesin SAW website.
+                const values = readyAlternatives.map(alternative => {
+
+                    const assessment = assessments.find(
+                        item => item.alternativeId === alternative.id
+                    );
+
+                    return Number(
+                        assessment.values[criterion.id]
+                    );
+
+                });
+
+                const minimum = Math.min(...values);
+                const maximum = Math.max(...values);
+
+                if (
+                    criterion.type === "Cost" &&
+                    (minimum <= 0 || values[rowIndex] <= 0)
+                ) {
+                    throw new Error(
+                        `Nilai Cost ${criterion.id} harus lebih besar dari 0.`
+                    );
+                }
+
+                if (
+                    criterion.type === "Benefit" &&
+                    maximum <= 0
+                ) {
+                    throw new Error(
+                        `Nilai maksimum Benefit ${criterion.id} harus lebih besar dari 0.`
+                    );
+                }
+
+                setFormula(
+                    wsNormal,
+                    `${normalCol}${excelRow}`,
+                    formula
+                );
+
+            });
+
+        });
+
+        wsNormal["!cols"] = [
+            { wch: 18 },
+            { wch: 30 },
+            { wch: 22 },
+            ...criteria.map(() => ({ wch: 18 }))
+        ];
+
+        XLSX.utils.book_append_sheet(
+            workbook,
+            wsNormal,
+            "Normalisasi_R"
+        );
+
+        // =================================================
+        // SHEET 6: PERANGKINGAN
+        // =================================================
+
+        const rankingHeaders = [
+            "ID Alternatif",
+            "Nama Calon Penerima",
+            "Wilayah",
+            ...criteria.map(item => `Nilai Terbobot ${item.id}`),
+            "Nilai Preferensi"
+        ];
+
+        const rankingRows = [rankingHeaders];
+
+        readyAlternatives.forEach(alternative => {
+
+            rankingRows.push([
+                alternative.id,
+                alternative.name || "-",
+                alternative.region || "-",
+                ...criteria.map(() => null),
+                null
+            ]);
+
+        });
+
+        const wsRanking = XLSX.utils.aoa_to_sheet(rankingRows);
+
+        const scoreColIndex = 3 + criteria.length;
+        const scoreCol = col(scoreColIndex);
+
+        readyAlternatives.forEach((alternative, rowIndex) => {
+
+            const excelRow = rowIndex + 2;
+
+            criteria.forEach((criterion, criterionIndex) => {
+
+                const normalCol = col(3 + criterionIndex);
+                const weightRow = criterionIndex + 2;
+                const targetCol = col(3 + criterionIndex);
+
+                setFormula(
+                    wsRanking,
+                    `${targetCol}${excelRow}`,
+                    `'Normalisasi_R'!${normalCol}${excelRow}*'Kriteria_Bobot'!$E$${weightRow}`
+                );
+
+            });
+
+            const firstWeightedCol = col(3);
+            const lastWeightedCol = col(2 + criteria.length);
+
+            setFormula(
+                wsRanking,
+                `${scoreCol}${excelRow}`,
+                `SUM(${firstWeightedCol}${excelRow}:${lastWeightedCol}${excelRow})`
+            );
+
+        });
+
+        wsRanking["!cols"] = [
+            { wch: 18 },
+            { wch: 30 },
+            { wch: 22 },
+            ...criteria.map(() => ({ wch: 22 })),
+            { wch: 22 }
+        ];
+
+        XLSX.utils.book_append_sheet(
+            workbook,
+            wsRanking,
+            "Perangkingan"
+        );
+
+        // =================================================
+        // SHEET 7: HASIL AKHIR
+        // =================================================
+
+        const finalRows = [[
+            "Peringkat",
+            "ID Alternatif",
+            "Nama Calon Penerima",
+            "Wilayah",
+            "Nilai Preferensi"
+        ]];
+
+        // Urutan awal mengikuti ranking website.
+        // Nilai dan peringkat tetap dihitung ulang oleh Excel.
+        const rankedAlternatives = [...rankingData];
+
+        const rankingRowMap = new Map();
+
+        readyAlternatives.forEach((alternative, index) => {
+            rankingRowMap.set(
+                String(alternative.id),
+                index + 2
+            );
+        });
+
+        rankedAlternatives.forEach(item => {
+            finalRows.push([
+                null,
+                item.id,
+                item.name || "-",
+                item.region || "-",
+                null
+            ]);
+        });
+
+        const wsFinal = XLSX.utils.aoa_to_sheet(finalRows);
+
+        const firstRankingRow = 2;
+        const lastRankingRow = readyAlternatives.length + 1;
+
+        rankedAlternatives.forEach((item, index) => {
+
+            const excelRow = index + 2;
+
+            const sourceRow = rankingRowMap.get(
+                String(item.id)
+            );
+
+            if (!sourceRow) {
+                throw new Error(
+                    `Data alternatif ${item.id} tidak ditemukan.`
+                );
+            }
+
+            const sourceScore = `'Perangkingan'!${scoreCol}${sourceRow}`;
+
+            const allScores =
+                `'Perangkingan'!$${scoreCol}$${firstRankingRow}:$${scoreCol}$${lastRankingRow}`;
+
+            const allIds =
+                `'Perangkingan'!$A$${firstRankingRow}:$A$${lastRankingRow}`;
+
+            const currentId =
+                `'Perangkingan'!A${sourceRow}`;
+
+            // Ranking dihitung ulang menggunakan formula Excel.
+            const rankFormula =
+                `COUNTIF(${allScores},">"&${sourceScore})+` +
+                `COUNTIFS(${allScores},${sourceScore},${allIds},"<"&${currentId})+1`;
+
+            setFormula(
+                wsFinal,
+                `A${excelRow}`,
+                rankFormula
+            );
+
+            setFormula(
+                wsFinal,
+                `E${excelRow}`,
+                sourceScore
+            );
+
+        });
+
+        wsFinal["!cols"] = [
             { wch: 14 },
-            { wch: 20 }
-        ]),
+            { wch: 18 },
+            { wch: 30 },
+            { wch: 22 },
+            { wch: 22 }
+        ];
 
-        { wch: 20 }
-    ];
+        XLSX.utils.book_append_sheet(
+            workbook,
+            wsFinal,
+            "Hasil_Akhir"
+        );
 
-    const workbook = XLSX.utils.book_new();
+        // =================================================
+        // PENGATURAN KALKULASI EXCEL
+        // =================================================
 
-    XLSX.utils.book_append_sheet(
-        workbook,
-        worksheet,
-        "Hasil Perankingan"
-    );
+        workbook.Workbook = workbook.Workbook || {};
 
-    XLSX.writeFile(
-        workbook,
-        "BANSOS_SMART_Hasil_Perankingan.xlsx"
-    );
+        workbook.Workbook.CalcPr = {
+            calcMode: "auto",
+            fullCalcOnLoad: true,
+            forceFullCalc: true
+        };
 
-    showToast("File Excel berhasil dibuat.");
+        // =================================================
+        // SIMPAN FILE
+        // =================================================
+
+        XLSX.writeFile(
+            workbook,
+            "BANSOS_SMART_Analisis_SAW.xlsx"
+        );
+
+        showToast(
+            "Excel berhasil dibuat dengan 7 sheet dan rumus SAW."
+        );
+
+    } catch (error) {
+
+        console.error("Export Excel gagal:", error);
+
+        showToast(
+            error.message || "Gagal membuat file Excel."
+        );
+
+    }
+
 }
 
 

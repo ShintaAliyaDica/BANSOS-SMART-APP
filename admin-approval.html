@@ -25,35 +25,17 @@
             </div>
         </div>
 
-       <nav class="admin-navigation">
+        <nav class="admin-navigation">
+            <a href="admin-approval.html" class="active">
+                <span class="nav-icon">▦</span>
+                <strong>Persetujuan Akun</strong>
+            </a>
 
-    <a href="admin-approval.html" class="active">
-        <span class="nav-icon">
-            <svg viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2">
-                <rect x="3" y="3" width="7" height="7" rx="1"/>
-                <rect x="14" y="3" width="7" height="7" rx="1"/>
-                <rect x="3" y="14" width="7" height="7" rx="1"/>
-                <rect x="14" y="14" width="7" height="7" rx="1"/>
-            </svg>
-        </span>
-        <strong>Persetujuan Akun</strong>
-    </a>
-
-    <a href="dashboard.html" class="dashboard-link">
-        <span class="nav-icon">
-            <svg viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2">
-                <rect x="3" y="3" width="8" height="8" rx="1"/>
-                <rect x="14" y="3" width="7" height="5" rx="1"/>
-                <rect x="14" y="11" width="7" height="10" rx="1"/>
-                <rect x="3" y="14" width="8" height="7" rx="1"/>
-            </svg>
-        </span>
-        <strong>Dashboard</strong>
-    </a>
-
-</nav>
+            <a href="dashboard.html" class="dashboard-link">
+                <span class="nav-icon">▣</span>
+                <strong>Dashboard</strong>
+            </a>
+        </nav>
 
         <button class="logout-button" id="logoutButton" type="button">
             Keluar dari Sistem
@@ -122,22 +104,17 @@
     </main>
 </div>
 
-<script src="assets/js/auth.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
 
 <script>
-document.addEventListener("DOMContentLoaded", function () {
-
-    // Pastikan hanya Admin Utama yang dapat membuka halaman ini.
-    if (!Auth.requireAdmin()) {
-        return;
-    }
+document.addEventListener("DOMContentLoaded", async function () {
 
     const tableBody = document.getElementById("pendingTableBody");
     const pendingCount = document.getElementById("pendingCount");
     const refreshButton = document.getElementById("refreshButton");
     const logoutButton = document.getElementById("logoutButton");
 
-    // Mengamankan teks yang ditampilkan pada tabel.
     function escapeHTML(value) {
         return String(value ?? "").replace(/[&<>"']/g, function (character) {
             return {
@@ -150,10 +127,69 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Menampilkan pendaftar yang masih menunggu persetujuan.
-    function renderApplicants() {
+    // Memastikan pengguna sudah login dan merupakan admin aktif.
+    async function checkAdmin() {
+        const { data: { user }, error } =
+            await supabaseClient.auth.getUser();
 
-        const applicants = Auth.getPendingUsers();
+        if (error || !user) {
+            window.location.href = "login.html";
+            return false;
+        }
+
+        const { data: profile, error: profileError } =
+            await supabaseClient
+                .from("profiles")
+                .select("role, status")
+                .eq("id", user.id)
+                .single();
+
+        if (
+            profileError ||
+            !profile ||
+            profile.role !== "admin" ||
+            profile.status !== "approved"
+        ) {
+            alert("Akses ditolak. Halaman ini khusus Admin Utama.");
+            await supabaseClient.auth.signOut();
+            window.location.href = "login.html";
+            return false;
+        }
+
+        return true;
+    }
+
+    // Mengambil pendaftar petugas dari Supabase.
+    async function renderApplicants() {
+
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="6" class="empty-state">
+                    Memuat data pendaftar...
+                </td>
+            </tr>
+        `;
+
+        const { data: applicants, error } = await supabaseClient
+            .from("profiles")
+            .select("id, full_name, email, created_at, status")
+            .eq("role", "petugas")
+            .eq("status", "pending")
+            .order("created_at", { ascending: false });
+
+        if (error) {
+            console.error(error);
+
+            pendingCount.textContent = "0";
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="6" class="empty-state">
+                        Gagal mengambil data: ${escapeHTML(error.message)}
+                    </td>
+                </tr>
+            `;
+            return;
+        }
 
         pendingCount.textContent = applicants.length;
 
@@ -170,29 +206,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
         tableBody.innerHTML = applicants.map(function (user, index) {
 
-            const registrationDate = user.registeredAt
-                ? new Date(user.registeredAt).toLocaleDateString("id-ID")
+            const registrationDate = user.created_at
+                ? new Date(user.created_at).toLocaleDateString("id-ID")
                 : "-";
 
             return `
                 <tr>
                     <td>${index + 1}</td>
-
-                    <td>
-                        <strong>${escapeHTML(user.name)}</strong>
-                    </td>
-
-                    <td>${escapeHTML(user.email)}</td>
-
+                    <td><strong>${escapeHTML(user.full_name)}</strong></td>
+                    <td>${escapeHTML(user.email || "-")}</td>
                     <td>${registrationDate}</td>
-
-                    <td>
-                        <span class="status-pending">Menunggu</span>
-                    </td>
-
+                    <td><span class="status-pending">Menunggu</span></td>
                     <td>
                         <div class="action-buttons">
-
                             <button
                                 type="button"
                                 class="approve-button"
@@ -208,17 +234,15 @@ document.addEventListener("DOMContentLoaded", function () {
                                 data-id="${escapeHTML(user.id)}">
                                 Tolak
                             </button>
-
                         </div>
                     </td>
                 </tr>
             `;
-
         }).join("");
     }
 
-    // Menangani tombol Setujui dan Tolak.
-    tableBody.addEventListener("click", function (event) {
+    // Menyetujui atau menolak pendaftaran melalui fungsi database.
+    tableBody.addEventListener("click", async function (event) {
 
         const button = event.target.closest("button[data-action]");
 
@@ -227,49 +251,66 @@ document.addEventListener("DOMContentLoaded", function () {
         const userId = button.dataset.id;
         const action = button.dataset.action;
 
-        if (action === "approve") {
+        const approved = action === "approve";
 
-            if (!confirm("Setujui pendaftaran petugas ini?")) {
-                return;
-            }
+        const confirmation = confirm(
+            approved
+                ? "Setujui pendaftaran petugas ini?"
+                : "Tolak pendaftaran petugas ini?"
+        );
 
-            const result = Auth.approveUser(userId);
+        if (!confirmation) return;
 
-            alert(result.message);
+        button.disabled = true;
 
-            if (result.success) {
-                renderApplicants();
-            }
+        const functionName = approved
+            ? "approve_user"
+            : "reject_user";
 
-        } else if (action === "reject") {
+        const { error } = await supabaseClient.rpc(functionName, {
+            target_user_id: userId
+        });
 
-            if (!confirm("Tolak pendaftaran petugas ini?")) {
-                return;
-            }
+        button.disabled = false;
 
-            const result = Auth.rejectUser(userId);
-
-            alert(result.message);
-
-            if (result.success) {
-                renderApplicants();
-            }
+        if (error) {
+            console.error(error);
+            alert("Gagal memproses akun: " + error.message);
+            return;
         }
+
+        alert(
+            approved
+                ? "Pendaftaran petugas berhasil disetujui."
+                : "Pendaftaran petugas berhasil ditolak."
+        );
+
+        await renderApplicants();
     });
 
-    // Memuat ulang daftar pendaftar.
     refreshButton.addEventListener("click", renderApplicants);
 
-    // Logout Admin Utama.
-    logoutButton.addEventListener("click", function () {
+    logoutButton.addEventListener("click", async function () {
 
-        if (confirm("Apakah kamu yakin ingin keluar dari sistem?")) {
-            Auth.logout();
+        if (!confirm("Apakah kamu yakin ingin keluar dari sistem?")) {
+            return;
         }
 
+        const { error } = await supabaseClient.auth.signOut();
+
+        if (error) {
+            alert("Gagal keluar: " + error.message);
+            return;
+        }
+
+        window.location.href = "login.html";
     });
 
-    renderApplicants();
+    const isAdmin = await checkAdmin();
+
+    if (!isAdmin) return;
+
+    await renderApplicants();
 
 });
 </script>
