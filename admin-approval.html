@@ -107,21 +107,12 @@
 <script src="config.js"></script>
 
 <script>
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", async function () {
 
     const tableBody = document.getElementById("pendingTableBody");
     const pendingCount = document.getElementById("pendingCount");
     const refreshButton = document.getElementById("refreshButton");
     const logoutButton = document.getElementById("logoutButton");
-
-    if (!window.supabaseClient) {
-        showError("Supabase belum terhubung. Periksa config.js.");
-        return;
-    }
-
-    const client = window.supabaseClient;
-
-    let isProcessing = false;
 
     function escapeHTML(value) {
         return String(value ?? "").replace(/[&<>"']/g, function (character) {
@@ -135,20 +126,40 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    function showError(message) {
-        tableBody.innerHTML = `
-            <tr>
-                <td colspan="6" class="empty-state">
-                    ${escapeHTML(message)}
-                </td>
-            </tr>
-        `;
+    // Memastikan pengguna sudah login dan merupakan admin aktif.
+    async function checkAdmin() {
+        const { data: { user }, error } =
+            await supabaseClient.auth.getUser();
+
+        if (error || !user) {
+            window.location.href = "login.html";
+            return false;
+        }
+
+        const { data: profile, error: profileError } =
+            await supabaseClient
+                .from("profiles")
+                .select("role, status")
+                .eq("id", user.id)
+                .single();
+
+        if (
+            profileError ||
+            !profile ||
+            profile.role !== "admin" ||
+            profile.status !== "approved"
+        ) {
+            alert("Akses ditolak. Halaman ini khusus Admin Utama.");
+            await supabaseClient.auth.signOut();
+            window.location.href = "login.html";
+            return false;
+        }
+
+        return true;
     }
 
-    // MEMUAT DATA PENDAFTAR
+    // Mengambil pendaftar petugas dari Supabase.
     async function renderApplicants() {
-
-        if (isProcessing) return;
 
         tableBody.innerHTML = `
             <tr>
@@ -158,189 +169,147 @@ document.addEventListener("DOMContentLoaded", function () {
             </tr>
         `;
 
-        refreshButton.disabled = true;
+        const { data: applicants, error } = await supabaseClient
+            .from("profiles")
+            .select("id, full_name, email, created_at, status")
+            .eq("role", "petugas")
+            .eq("status", "pending")
+            .order("created_at", { ascending: false });
 
-        try {
-            const { data: applicants, error } = await client
-                .from("profiles")
-                .select("id, full_name, email, created_at, status")
-                .eq("role", "petugas")
-                .eq("status", "pending")
-                .order("created_at", { ascending: false });
-
-            if (error) throw error;
-
-            const users = applicants || [];
-
-            pendingCount.textContent = users.length;
-
-            if (users.length === 0) {
-                tableBody.innerHTML = `
-                    <tr>
-                        <td colspan="6" class="empty-state">
-                            Belum ada pendaftaran yang menunggu persetujuan.
-                        </td>
-                    </tr>
-                `;
-                return;
-            }
-
-            tableBody.innerHTML = users.map(function (user, index) {
-
-                const registrationDate = user.created_at
-                    ? new Date(user.created_at).toLocaleDateString("id-ID", {
-                        day: "2-digit",
-                        month: "long",
-                        year: "numeric"
-                    })
-                    : "-";
-
-                return `
-                    <tr>
-                        <td>${index + 1}</td>
-
-                        <td>
-                            <strong>${escapeHTML(user.full_name || "-")}</strong>
-                        </td>
-
-                        <td>${escapeHTML(user.email || "-")}</td>
-
-                        <td>${escapeHTML(registrationDate)}</td>
-
-                        <td>
-                            <span class="status-pending">Menunggu</span>
-                        </td>
-
-                        <td>
-                            <div class="action-buttons">
-                                <button
-                                    type="button"
-                                    class="approve-button"
-                                    data-action="approve"
-                                    data-id="${escapeHTML(user.id)}">
-                                    Setujui
-                                </button>
-
-                                <button
-                                    type="button"
-                                    class="reject-button"
-                                    data-action="reject"
-                                    data-id="${escapeHTML(user.id)}">
-                                    Tolak
-                                </button>
-                            </div>
-                        </td>
-                    </tr>
-                `;
-            }).join("");
-
-        } catch (error) {
-            console.error("Gagal mengambil data pendaftar:", error);
+        if (error) {
+            console.error(error);
 
             pendingCount.textContent = "0";
-
-            showError(
-                "Gagal mengambil data: " + error.message
-            );
-
-        } finally {
-            refreshButton.disabled = false;
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="6" class="empty-state">
+                        Gagal mengambil data: ${escapeHTML(error.message)}
+                    </td>
+                </tr>
+            `;
+            return;
         }
+
+        pendingCount.textContent = applicants.length;
+
+        if (applicants.length === 0) {
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="6" class="empty-state">
+                        Belum ada pendaftaran yang menunggu persetujuan.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        tableBody.innerHTML = applicants.map(function (user, index) {
+
+            const registrationDate = user.created_at
+                ? new Date(user.created_at).toLocaleDateString("id-ID")
+                : "-";
+
+            return `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td><strong>${escapeHTML(user.full_name)}</strong></td>
+                    <td>${escapeHTML(user.email || "-")}</td>
+                    <td>${registrationDate}</td>
+                    <td><span class="status-pending">Menunggu</span></td>
+                    <td>
+                        <div class="action-buttons">
+                            <button
+                                type="button"
+                                class="approve-button"
+                                data-action="approve"
+                                data-id="${escapeHTML(user.id)}">
+                                Setujui
+                            </button>
+
+                            <button
+                                type="button"
+                                class="reject-button"
+                                data-action="reject"
+                                data-id="${escapeHTML(user.id)}">
+                                Tolak
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `;
+        }).join("");
     }
 
-    // PERSETUJUAN DAN PENOLAKAN
+    // Menyetujui atau menolak pendaftaran melalui fungsi database.
     tableBody.addEventListener("click", async function (event) {
 
         const button = event.target.closest("button[data-action]");
 
-        if (!button || isProcessing) return;
+        if (!button) return;
 
         const userId = button.dataset.id;
         const action = button.dataset.action;
-
-        if (!userId) {
-            alert("ID pengguna tidak ditemukan.");
-            return;
-        }
 
         const approved = action === "approve";
 
         const confirmation = confirm(
             approved
-                ? "Apakah kamu yakin ingin menyetujui pendaftar ini?"
-                : "Apakah kamu yakin ingin menolak pendaftar ini?"
+                ? "Setujui pendaftaran petugas ini?"
+                : "Tolak pendaftaran petugas ini?"
         );
 
         if (!confirmation) return;
 
-        isProcessing = true;
         button.disabled = true;
 
-        try {
-            const functionName = approved
-                ? "approve_user"
-                : "reject_user";
+        const functionName = approved
+            ? "approve_user"
+            : "reject_user";
 
-            const { error } = await client.rpc(functionName, {
-                target_user_id: userId
-            });
+        const { error } = await supabaseClient.rpc(functionName, {
+            target_user_id: userId
+        });
 
-            if (error) throw error;
+        button.disabled = false;
 
-            alert(
-                approved
-                    ? "Pendaftaran petugas berhasil disetujui."
-                    : "Pendaftaran petugas berhasil ditolak."
-            );
-
-            await renderApplicants();
-
-        } catch (error) {
-            console.error("Gagal memproses akun:", error);
-
-            alert(
-                "Gagal memproses akun: " + error.message
-            );
-
-            button.disabled = false;
-
-        } finally {
-            isProcessing = false;
+        if (error) {
+            console.error(error);
+            alert("Gagal memproses akun: " + error.message);
+            return;
         }
+
+        alert(
+            approved
+                ? "Pendaftaran petugas berhasil disetujui."
+                : "Pendaftaran petugas berhasil ditolak."
+        );
+
+        await renderApplicants();
     });
 
-    // MUAT ULANG
-    refreshButton.addEventListener("click", function () {
-        renderApplicants();
-    });
+    refreshButton.addEventListener("click", renderApplicants);
 
-    // LOGOUT
     logoutButton.addEventListener("click", async function () {
 
         if (!confirm("Apakah kamu yakin ingin keluar dari sistem?")) {
             return;
         }
 
-        logoutButton.disabled = true;
+        const { error } = await supabaseClient.auth.signOut();
 
-        try {
-            const { error } = await client.auth.signOut();
-
-            if (error) throw error;
-
-            window.location.replace("login.html");
-
-        } catch (error) {
-            console.error("Logout gagal:", error);
-
+        if (error) {
             alert("Gagal keluar: " + error.message);
-
-            logoutButton.disabled = false;
+            return;
         }
+
+        window.location.href = "login.html";
     });
 
-    // TAMPILKAN DAFTAR PENDAFTAR
-    renderApplicants();
+    const isAdmin = await checkAdmin();
+
+    if (!isAdmin) return;
+
+    await renderApplicants();
 
 });
 </script>
