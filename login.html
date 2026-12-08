@@ -178,13 +178,27 @@
 
 
 <!-- SUPABASE JAVASCRIPT SDK -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script
+    src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"
+    onload="console.log('1. Supabase SDK berhasil dimuat:', typeof window.supabase)"
+    onerror="console.error('1. Supabase SDK gagal dimuat')">
+</script>
 
 <!-- KONFIGURASI SUPABASE -->
-<script src="config.js"></script>
+<script
+    src="config.js"
+    onload="console.log('2. Config.js berhasil dimuat:', typeof window.supabaseClient)"
+    onerror="console.error('2. Config.js gagal dimuat')">
+</script>
 
 <!-- SISTEM AUTHENTICATION -->
-<script src="assets/js/auth.js"></script>
+<script
+    src="assets/js/auth.js"
+    onload="console.log('3. Auth.js berhasil dimuat')"
+    onerror="console.error('3. Auth.js gagal dimuat')">
+</script>
 
 </body>
 </html>
+
+
